@@ -3,40 +3,60 @@
 /**
  * Status Mapper - Bidirectional status mapping between AIOS and ClickUp
  *
- * This module provides utilities for:
- * - Mapping AIOS story statuses to ClickUp custom field values
- * - Mapping ClickUp story-status values back to AIOS statuses
- * - Handling ClickUp-specific statuses (e.g., "Ready for Dev")
+ * Adapted for Vitascience [Area] IA folder statuses:
+ * backlog, ready, doing, in review, blocked, testing, cancelled, done
+ *
+ * AIOS uses story-level statuses (Draft, In Progress, etc.)
+ * ClickUp uses the folder's native statuses above.
  *
  * CRITICAL: Stories use ClickUp custom field "story-status", NOT native status.
- * Epics use the native ClickUp status field (Planning, In Progress, Done).
+ * Tasks in the /project: workflow use native ClickUp status.
+ * Epics use the native ClickUp status field.
  */
 
 const STATUS_MAPPING = {
+  // AIOS story statuses -> ClickUp native statuses
   AIOS_TO_CLICKUP: {
-    'Draft': 'Draft',
-    'Ready for Review': 'Ready for Review',
-    'Review': 'Review',
-    'In Progress': 'In Progress',
-    'Done': 'Done',
-    'Blocked': 'Blocked',
+    'Draft': 'backlog',
+    'Ready for Review': 'in review',
+    'Review': 'in review',
+    'In Progress': 'doing',
+    'Done': 'done',
+    'Blocked': 'blocked',
+    'Testing': 'testing',
+    'Ready': 'ready',
+    'Cancelled': 'cancelled',
   },
+  // ClickUp native statuses -> AIOS story statuses
   CLICKUP_TO_AIOS: {
-    'Draft': 'Draft',
-    'Ready for Dev': 'Ready for Review',  // ClickUp-specific status
-    'Ready for Review': 'Ready for Review',
-    'Review': 'Review',
-    'In Progress': 'In Progress',
-    'Done': 'Done',
-    'Blocked': 'Blocked',
+    'backlog': 'Draft',
+    'ready': 'Ready',
+    'doing': 'In Progress',
+    'in review': 'Ready for Review',
+    'blocked': 'Blocked',
+    'testing': 'Testing',
+    'cancelled': 'Cancelled',
+    'done': 'Done',
   },
 };
 
+// ClickUp native status flow (ordered)
+const CLICKUP_STATUS_FLOW = [
+  'backlog',
+  'ready',
+  'doing',
+  'in review',
+  'blocked',
+  'testing',
+  'cancelled',
+  'done',
+];
+
 /**
- * Maps an AIOS story status to ClickUp story-status custom field value
+ * Maps an AIOS story status to ClickUp native status
  *
  * @param {string} aiosStatus - Local .md file status
- * @returns {string} ClickUp story-status value
+ * @returns {string} ClickUp native status value
  */
 function mapStatusToClickUp(aiosStatus) {
   const mapped = STATUS_MAPPING.AIOS_TO_CLICKUP[aiosStatus];
@@ -50,9 +70,9 @@ function mapStatusToClickUp(aiosStatus) {
 }
 
 /**
- * Maps a ClickUp story-status custom field value to AIOS story status
+ * Maps a ClickUp native status to AIOS story status
  *
- * @param {string} clickupStatus - ClickUp story-status value
+ * @param {string} clickupStatus - ClickUp native status value
  * @returns {string} Local .md file status
  */
 function mapStatusFromClickUp(clickupStatus) {
@@ -68,19 +88,13 @@ function mapStatusFromClickUp(clickupStatus) {
 
 /**
  * Validates if a status is a valid AIOS story status
- *
- * @param {string} status - Status to validate
- * @returns {boolean} True if valid
  */
 function isValidAIOSStatus(status) {
   return Object.keys(STATUS_MAPPING.AIOS_TO_CLICKUP).includes(status);
 }
 
 /**
- * Validates if a status is a valid ClickUp story-status value
- *
- * @param {string} status - Status to validate
- * @returns {boolean} True if valid
+ * Validates if a status is a valid ClickUp native status
  */
 function isValidClickUpStatus(status) {
   return Object.keys(STATUS_MAPPING.CLICKUP_TO_AIOS).includes(status);
@@ -88,20 +102,16 @@ function isValidClickUpStatus(status) {
 
 /**
  * Gets all valid AIOS story statuses
- *
- * @returns {string[]} Array of valid statuses
  */
 function getValidAIOSStatuses() {
   return Object.keys(STATUS_MAPPING.AIOS_TO_CLICKUP);
 }
 
 /**
- * Gets all valid ClickUp story-status values
- *
- * @returns {string[]} Array of valid statuses
+ * Gets all valid ClickUp native statuses (ordered)
  */
 function getValidClickUpStatuses() {
-  return Object.keys(STATUS_MAPPING.CLICKUP_TO_AIOS);
+  return CLICKUP_STATUS_FLOW;
 }
 
 module.exports = {
@@ -111,5 +121,6 @@ module.exports = {
   isValidClickUpStatus,
   getValidAIOSStatuses,
   getValidClickUpStatuses,
-  STATUS_MAPPING, // Export for testing
+  CLICKUP_STATUS_FLOW,
+  STATUS_MAPPING,
 };

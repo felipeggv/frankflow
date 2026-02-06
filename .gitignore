@@ -1,29 +1,22 @@
-
-
-# Environment & Secrets (AIOS)
+# Environment variables
 .env
 .env.local
 .env.*.local
-*.key
-*.pem
 
-# Dependencies (AIOS)
+# Dependencies
 node_modules/
-node_modules
 
-# Build & Logs (AIOS)
+# Build
 dist/
 build/
-*.log
-logs/
+.next/
 
-# IDE & OS (AIOS)
+# OS
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
 .idea/
 *.swp
-
-# AIOS Local (AIOS)
-.aios-core/local/
-.claude/settings.local.json
-.aios/install-log.txt
+*.swo

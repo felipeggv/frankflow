@@ -81,6 +81,26 @@ projectStatus:
   statusFile: .aios/project-status.yaml
   maxModifiedFiles: 5
   maxRecentCommits: 2
+pmTool: clickup
+clickup:
+  teamId: '8403150'
+  spaceId: '55147424'
+  folderId: '901312686022'
+  defaultListId: '901325201581'
+  customFields:
+    fibonacci: 'f3e09707-a768-4da5-ae5c-386fdc4e4a12'
+    sprint: '86968805-f11c-4b39-af40-5881050fc994'
+    githubBranch: '9795bc9d-a01d-4db0-9aff-01309e3f9953'
+    githubPR: 'b5f7989f-132d-432a-87c7-4a2b1c4a19d3'
+  statuses:
+    - backlog
+    - ready
+    - doing
+    - in review
+    - blocked
+    - testing
+    - cancelled
+    - done
 agentIdentity:
   greeting:
     contextDetection: true
