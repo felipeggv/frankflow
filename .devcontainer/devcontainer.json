@@ -1,0 +1,40 @@
+{
+    "name": "Python 3",
+    // "image": ... REMOVIDO para usar o Dockerfile abaixo
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "containerEnv": {
+        "TZ": "America/Campo_Grande",
+        "LANG": "en_US.UTF-8",
+        "LC_ALL": "en_US.UTF-8"
+    },
+    "forwardPorts": [5173],
+    "portsAttributes": {
+        "5173": {
+            "label": "Vite Dev Server",
+            "onAutoForward": "notify"
+        }
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/node:1": {
+            "version": "22"
+        },
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+    },
+    "mounts": [
+        "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+    ],
+    "postCreateCommand": "bash -c 'curl -LsSf https://astral.sh/uv/install.sh | sh && npm install -g @anthropic-ai/claude-code opencode-ai &&  uv tool install specify-cli --from git+https://github.com/github/spec-kit.git && npm install -g @fission-ai/openspec@latest && sudo chmod +x .devcontainer/setup-terminal.sh && ./.devcontainer/setup-terminal.sh && sudo chmod +x .devcontainer/setup-claude-memory.sh && ./.devcontainer/setup-claude-memory.sh && echo \"export UV_PROJECT_ENVIRONMENT=/home/vscode/.venv\" >> ~/.bashrc && echo \"export UV_PROJECT_ENVIRONMENT=/home/vscode/.venv\" >> ~/.zshrc'",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter"
+            ]
+        }
+    },
+    "runArgs": [
+        "--add-host=host.docker.internal:host-gateway"
+    ]
+}
