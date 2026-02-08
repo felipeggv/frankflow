@@ -38,6 +38,28 @@ ClickUp (gestao)  →  GitHub (codigo)  →  CodeRabbit (review)  →  Vercel (d
 
 ## Criar Novo Projeto
 
+### Via Claude Code (recomendado)
+
+```
+/project:clickup-criar "Nome do Projeto"
+```
+
+Isso cria a List no ClickUp automaticamente e salva o estado em `.clickup/project.json`.
+
+Depois, para popular com epics e tasks a partir da documentacao:
+
+```
+/project:clickup-popular
+```
+
+E para organizar a primeira sprint:
+
+```
+/project:clickup-sprint planejar
+```
+
+### Via ClickUp UI (manual)
+
 1. Folder [Area] IA → **+ New List**
 2. Nome: `[Projeto] Nome do Projeto`
 3. A list herda automaticamente:

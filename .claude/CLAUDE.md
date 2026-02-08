@@ -7,6 +7,17 @@ Voce esta trabalhando no repositorio de desenvolvimento da Vitascience, com inte
 ### Modo Simplificado: Comandos /project:
 Para o dia a dia dos desenvolvedores. Comandos rapidos que integram Git + ClickUp + GitHub:
 
+**Setup do projeto (ClickUp):**
+
+| Comando | O que faz |
+|---------|-----------|
+| `/project:clickup-criar "Nome"` | Cria projeto (List) no ClickUp ou conecta a existente |
+| `/project:clickup-popular` | Le docs shardados e cria epics + tasks no ClickUp |
+| `/project:clickup-sprint planejar` | Organiza tasks em sprints no ClickUp |
+| `/project:clickup-sync` | Sincroniza estado ClickUp <-> local, mostra progresso |
+
+**Dia a dia (desenvolvimento):**
+
 | Comando | O que faz |
 |---------|-----------|
 | `/project:iniciar TASK_ID` | Cria branch, move task para "doing" |

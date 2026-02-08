@@ -1,5 +1,28 @@
 # Guia Rapido - Workflow Diario
 
+## Setup Inicial do Projeto (uma vez)
+
+Antes de comecar o desenvolvimento, configure o projeto no ClickUp:
+
+```
+/project:clickup-criar "Nome do Projeto"   # cria projeto (List) no ClickUp
+```
+
+Depois de gerar a documentacao (PRD, epics) via agentes AIOS:
+
+```
+/project:clickup-popular                    # cria epics + tasks no ClickUp
+/project:clickup-sprint planejar            # organiza a primeira sprint
+```
+
+Para verificar progresso a qualquer momento:
+
+```
+/project:clickup-sync                       # sincroniza e mostra dashboard
+```
+
+---
+
 ## Estrutura ClickUp
 
 ```
