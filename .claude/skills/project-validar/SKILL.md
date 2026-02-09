@@ -619,6 +619,6 @@ $ /project:validar --fix
 
 ---
 
-**Maintained By**: AIOS Framework
+**Maintained By**: Project Framework
 **Version**: 1.0.0
 **Last Updated**: 2026-02-08

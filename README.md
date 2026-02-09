@@ -1,6 +1,6 @@
 # Vitascience AI Squad Template
 
-Template de desenvolvimento para equipes de IA da Vitascience, com integracao completa entre **ClickUp**, **GitHub**, **CodeRabbit**, **Claude Code** e o framework **Synkra AIOS**.
+Template de desenvolvimento para equipes de IA da Vitascience, com integracao completa entre **ClickUp**, **GitHub**, **CodeRabbit** e **Claude Code**.
 
 ## Quick Start
 
@@ -39,36 +39,26 @@ cp .env.example .env
 6. Merge            → Aprovado? Squash and Merge no GitHub
 ```
 
-## Agentes AIOS (modo avancado)
+## Setup ClickUp
 
-Para workflows complexos, ative agentes especializados:
-
-| Agente | Especialidade |
-|--------|--------------|
-| `@dev` | Implementacao de codigo |
-| `@qa` | Testes e quality assurance |
-| `@po` | Stories, criterios de aceite, sync ClickUp |
-| `@architect` | Decisoes tecnicas e arquitetura |
-| `@pm` | Gestao de sprints e metricas |
-| `@sm` | Facilitacao Scrum |
-| `@devops` | Infra, CI/CD, MCP |
-| `@aios-master` | Orquestrador principal |
+| Comando | O que faz |
+|---------|-----------|
+| `/project:clickup-criar "Nome"` | Cria projeto (List) no ClickUp |
+| `/project:clickup-popular` | Le docs shardados e cria epics + tasks |
+| `/project:clickup-sprint planejar` | Organiza tasks em sprints |
+| `/project:clickup-sync` | Sincroniza estado ClickUp <-> local |
 
 ## Estrutura do Projeto
 
 ```
 .
-├── .aios-core/                    # Framework Synkra AIOS
-│   ├── core-config.yaml           # Config principal (ClickUp IDs, pmTool)
-│   ├── development/               # Agentes, tasks, workflows
-│   ├── infrastructure/            # Integracoes (ClickUp adapter, status mapper)
-│   └── user-guide.md              # Guia completo do AIOS
 ├── .claude/
 │   ├── CLAUDE.md                  # Regras do projeto para o Claude Code
-│   ├── commands/
-│   │   ├── project/               # 5 comandos /project: (fluxo simplificado)
-│   │   └── AIOS/agents/           # 12 agentes AIOS (fluxo avancado)
-│   └── rules/                     # Regras adicionais
+│   ├── commands/project/          # Comandos /project: (fluxo simplificado)
+│   ├── lib/clickup/               # Integracao ClickUp (adapters, helpers)
+│   ├── rules/                     # Regras de enforcement (git, PR, commit, branch, ClickUp)
+│   ├── skills/project-*/          # Skills do projeto
+│   └── workflows/                 # Workflows multi-step
 ├── .devcontainer/                 # Docker dev environment
 ├── .github/
 │   ├── workflows/ci.yml           # CI: lint + test + build
@@ -146,7 +136,7 @@ refactor: simplifica middleware de auth
 ```bash
 # .env (nao committar!)
 CLICKUP_API_KEY=pk_...          # Token da API ClickUp
-CLICKUP_API_TOKEN=pk_...        # Alias para AIOS MCP (mesmo valor)
+CLICKUP_API_TOKEN=pk_...        # Alias (mesmo valor)
 CLICKUP_TEAM_ID=8403150
 CLICKUP_SPACE_ID=55147424
 CLICKUP_FOLDER_IA_ID=901312686022
@@ -161,7 +151,6 @@ CLICKUP_DEFAULT_LIST_ID=901325201581
 | **GitHub** | Codigo, PRs, CI/CD |
 | **CodeRabbit** | Review automatico de codigo (PT-BR) |
 | **Claude Code** | IDE com agentes IA |
-| **Synkra AIOS** | Framework de agentes especializados |
 | **GitHub Actions** | CI (lint + test + build) |
 | **Docker/Codespaces** | Ambiente de dev reproduzivel |
 
@@ -172,7 +161,6 @@ CLICKUP_DEFAULT_LIST_ID=901325201581
 | [`fluxo-trabalho-scrum/01-guia-rapido.md`](fluxo-trabalho-scrum/01-guia-rapido.md) | Cheat sheet para o dia a dia |
 | [`fluxo-trabalho-scrum/02-workflow-completo.md`](fluxo-trabalho-scrum/02-workflow-completo.md) | Workflow detalhado passo a passo |
 | [`fluxo-trabalho-scrum/03-ids-configuracao.md`](fluxo-trabalho-scrum/03-ids-configuracao.md) | IDs, API, configuracao tecnica |
-| [`.aios-core/user-guide.md`](.aios-core/user-guide.md) | Guia completo do framework AIOS |
 
 ## Regras
 

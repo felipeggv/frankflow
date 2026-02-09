@@ -425,5 +425,5 @@ validate_git_workflow() {
 ---
 
 **Last Updated**: 2026-02-08
-**Maintained By**: AIOS Framework
+**Maintained By**: Project Framework
 **Version**: 1.0.0

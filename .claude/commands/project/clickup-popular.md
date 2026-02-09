@@ -1,7 +1,7 @@
 # /project:clickup-popular - Popular ClickUp com epics e tasks
 
 ## Descricao
-Le os documentos shardados do projeto (docs/prd/epic-*.md) e cria epics + tasks correspondentes no ClickUp. Se os docs ainda nao existirem, orienta o usuario a gerar via agentes AIOS.
+Le os documentos shardados do projeto (docs/prd/epic-*.md) e cria epics + tasks correspondentes no ClickUp. Se os docs ainda nao existirem, orienta o usuario a gera-los primeiro.
 
 ## Parametro
 $ARGUMENTS = (opcional) "force" para re-popular ignorando tasks ja criadas, ou caminho alternativo dos docs
@@ -23,7 +23,7 @@ $ARGUMENTS = (opcional) "force" para re-popular ignorando tasks ja criadas, ou c
 ### Passo 2: Verificar se docs shardados existem
 
 Buscar docs em ordem de prioridade:
-1. `docs/prd/epic-*.md` (padrao do sharding AIOS)
+1. `docs/prd/epic-*.md` (docs shardados por epic)
 2. `docs/prd/index.md` (indice shardado)
 3. `docs/prd.md` (PRD monolitico, nao shardado ainda)
 
@@ -31,17 +31,11 @@ Buscar docs em ordem de prioridade:
 ```
 Documentos do projeto nao encontrados.
 
-Para gerar a documentacao completa, execute as fases do AIOS:
+Para gerar a documentacao, crie os seguintes arquivos:
 
-Fase 1 - Discovery & Planning:
-  1. @analyst  → *create-project-brief     (cria docs/project-brief.md)
-  2. @pm       → *create-prd               (cria docs/prd.md)
-  3. @ux       → *create-frontend-spec      (cria docs/front-end-spec.md)
-  4. @architect → *create-full-stack-architecture (cria docs/fullstack-architecture.md)
-  5. @po       → *validate-artifacts        (valida consistencia)
-
-Fase 2 - Sharding:
-  6. @po → *shard-doc docs/prd.md          (cria docs/prd/epic-*.md)
+  1. docs/project-brief.md  (briefing do projeto)
+  2. docs/prd.md            (PRD completo)
+  3. docs/prd/epic-*.md     (PRD shardado por epic)
 
 Depois rode /project:clickup-popular novamente.
 ```
@@ -70,7 +64,7 @@ Para cada arquivo `docs/prd/epic-*.md`:
    - Tags sugeridas (feature, backend, frontend, etc.)
 4. **Estimar Fibonacci** para cada story (ver Passo 3b)
 
-Se o formato nao for claro, usar inteligencia para inferir a estrutura. Os docs do AIOS geralmente seguem o padrao:
+Se o formato nao for claro, usar inteligencia para inferir a estrutura. Os docs geralmente seguem o padrao:
 ```markdown
 # Epic 1: Nome do Epic
 

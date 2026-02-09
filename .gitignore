@@ -21,21 +21,16 @@ Thumbs.db
 *.swp
 *.swo
 
-# Environment & Secrets (AIOS)
+# Environment & Secrets
 *.key
 *.pem
 
-# Dependencies (AIOS)
-node_modules
-
-# Build & Logs (AIOS)
+# Logs
 *.log
 logs/
 
-# AIOS Local (AIOS)
-.aios-core/local/
+# Local settings
 .claude/settings.local.json
-.aios/install-log.txt
 
 # ClickUp project state (IDs internos)
 .clickup/

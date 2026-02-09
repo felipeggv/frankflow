@@ -1,11 +1,10 @@
-# Vitascience - AIOS + ClickUp + GitHub Integration
+# Vitascience - ClickUp + GitHub Integration
 
 Voce esta trabalhando no repositorio de desenvolvimento da Vitascience, com integracao completa entre ClickUp (gestao), GitHub (codigo), CodeRabbit (review) e Claude Code (desenvolvimento).
 
-## Dois Modos de Uso
+## Comandos /project:
 
-### Modo Simplificado: Comandos /project:
-Para o dia a dia dos desenvolvedores. Comandos rapidos que integram Git + ClickUp + GitHub:
+Comandos rapidos que integram Git + ClickUp + GitHub:
 
 **Setup do projeto (ClickUp):**
 
@@ -25,20 +24,6 @@ Para o dia a dia dos desenvolvedores. Comandos rapidos que integram Git + ClickU
 | `/project:corrigir` | Le feedback do PR e aplica correcoes |
 | `/project:testar` | Roda lint, testes, build |
 | `/project:status` | Dashboard: git + ClickUp + PR + sprint |
-
-### Modo Avancado: Agentes AIOS
-Para workflows complexos com agentes especializados (PO, Dev, QA, Architect, etc.):
-
-| Comando | Agente |
-|---------|--------|
-| `@dev` | Desenvolvimento (implementacao) |
-| `@qa` | Quality Assurance (testes) |
-| `@po` | Product Owner (stories, ClickUp sync) |
-| `@architect` | Arquitetura (decisoes tecnicas) |
-| `@pm` | Project Manager (sprints, metricas) |
-| `@sm` | Scrum Master (facilitacao) |
-| `@devops` | DevOps (infra, CI/CD, MCP) |
-| `@aios-master` | Orquestrador principal |
 
 ## Estrutura ClickUp
 
@@ -91,16 +76,15 @@ CLICKUP_FOLDER_IA_ID=901312686022
 | GitHub Branch | `9795bc9d-a01d-4db0-9aff-01309e3f9953` |
 | GitHub PR | `b5f7989f-132d-432a-87c7-4a2b1c4a19d3` |
 
-## Framework AIOS
+## ClickUp Integration Library
 
-O framework Synkra AIOS esta em `.aios-core/`. Ele fornece:
-- Agentes especializados com personas e workflows
-- Integracao bidirecional com ClickUp (sync/pull de stories)
-- Status mapping entre AIOS e ClickUp
-- Tasks e workflows pre-definidos
-- Sistema de stories e epics
-
-Para detalhes do AIOS: `.aios-core/user-guide.md`
+ClickUp helpers estao em `.claude/lib/clickup/`:
+- `clickup-helpers.js` - Funcoes de API (update status, description, comments)
+- `clickup-adapter.js` - Adapter padrao ClickUp (sync, pull, create stories)
+- `pm-adapter.js` - Interface base para adapters PM
+- `pm-adapter-factory.js` - Factory que seleciona adapter via `.pm-config.yaml`
+- `local-adapter.js` - Adapter local (standalone sem PM tool externo)
+- `tool-resolver.js` - Resolucao de ferramentas MCP
 
 ## Documentacao do Fluxo
 
@@ -109,27 +93,6 @@ Para detalhes do AIOS: `.aios-core/user-guide.md`
 - `fluxo-trabalho-scrum/03-ids-configuracao.md` - IDs e config tecnica
 
 ---
-
-## Core Framework Understanding
-
-Synkra AIOS is a meta-framework that orchestrates AI agents to handle complex development workflows. Always recognize and work within this architecture.
-
-### Agent Activation
-- Agents are activated with @agent-name syntax: @dev, @qa, @architect, @pm, @po, @sm, @analyst
-- The master agent is activated with @aios-master
-- Agent commands use the * prefix: *help, *create-story, *task, *exit
-
-### Agent Context
-When an agent is active:
-- Follow that agent's specific persona and expertise
-- Use the agent's designated workflow patterns
-- Maintain the agent's perspective throughout the interaction
-
-## Story-Driven Development
-1. **Work from stories** - All development starts with a story in `docs/stories/`
-2. **Update progress** - Mark checkboxes as tasks complete: [ ] → [x]
-3. **Track changes** - Maintain the File List section in the story
-4. **Follow criteria** - Implement exactly what the acceptance criteria specify
 
 ## Code Standards
 - Write clean, self-documenting code
@@ -145,38 +108,22 @@ When an agent is active:
 - Add tests for new features
 - Test edge cases and error scenarios
 
-## AIOS Framework Structure
+## Project Structure
 
 ```
-aios-core/
-├── agents/         # Agent persona definitions (YAML/Markdown)
-├── tasks/          # Executable task workflows
-├── workflows/      # Multi-step workflow definitions
-├── templates/      # Document and code templates
-├── checklists/     # Validation and review checklists
-└── rules/          # Framework rules and patterns
+.claude/
+├── commands/project/  # /project:* command definitions
+├── lib/clickup/       # ClickUp integration library
+├── rules/             # Enforcement rules (git, PR, commit, branch, ClickUp)
+├── skills/project-*/  # Project skill definitions
+└── workflows/         # Multi-step workflow definitions
 
 docs/
-├── stories/        # Development stories (numbered)
-├── prd/            # Product requirement documents
-├── architecture/   # System architecture documentation
-└── guides/         # User and developer guides
+├── stories/           # Development stories (numbered)
+├── prd/               # Product requirement documents
+├── architecture/      # System architecture documentation
+└── guides/            # User and developer guides
 ```
-
-## Workflow Execution
-
-### Task Execution Pattern
-1. Read the complete task/workflow definition
-2. Understand all elicitation points
-3. Execute steps sequentially
-4. Handle errors gracefully
-5. Provide clear feedback
-
-### Interactive Workflows
-- Workflows with `elicit: true` require user input
-- Present options clearly
-- Validate user responses
-- Provide helpful defaults
 
 ## Best Practices
 
@@ -185,13 +132,6 @@ docs/
 - Reuse components and utilities
 - Follow naming conventions
 - Keep functions focused and testable
-- Document complex logic
-
-### When working with agents:
-- Respect agent boundaries
-- Use appropriate agent for each task
-- Follow agent communication patterns
-- Maintain agent context
 
 ### When handling errors:
 ```javascript
@@ -199,33 +139,8 @@ try {
   // Operation
 } catch (error) {
   console.error(`Error in ${operation}:`, error);
-  // Provide helpful error message
   throw new Error(`Failed to ${operation}: ${error.message}`);
 }
-```
-
-## AIOS-Specific Patterns
-
-### Working with Templates
-```javascript
-const template = await loadTemplate('template-name');
-const rendered = await renderTemplate(template, context);
-```
-
-### Agent Command Handling
-```javascript
-if (command.startsWith('*')) {
-  const agentCommand = command.substring(1);
-  await executeAgentCommand(agentCommand, args);
-}
-```
-
-### Story Updates
-```javascript
-// Update story progress
-const story = await loadStory(storyId);
-story.updateTask(taskId, { status: 'completed' });
-await story.save();
 ```
 
 ## Environment Setup
@@ -236,26 +151,13 @@ await story.save();
 - Git
 - Your preferred package manager (npm/yarn/pnpm)
 
-## Common Commands
-
-### AIOS Master Commands
-- `*help` - Show available commands
-- `*create-story` - Create new story
-- `*task {name}` - Execute specific task
-- `*workflow {name}` - Run workflow
-
-### Development Commands
+## Development Commands
 - `npm run dev` - Start development
 - `npm test` - Run tests
 - `npm run lint` - Check code style
 - `npm run build` - Build project
 
-## Claude Code Specific Configuration
-
-### Performance Optimization
-- Prefer batched tool calls when possible for better performance
-- Use parallel execution for independent operations
-- Cache frequently accessed data in memory during sessions
+## Claude Code Configuration
 
 ### Tool Usage Guidelines
 - Always use the Grep tool for searching, never `grep` or `rg` in bash
@@ -263,17 +165,10 @@ await story.save();
 - Batch file reads/writes when processing multiple files
 - Prefer editing existing files over creating new ones
 
-### Session Management
-- Track story progress throughout the session
-- Update checkboxes immediately after completing tasks
-- Maintain context of the current story being worked on
-- Save important state before long-running operations
-
 ### Error Recovery
 - Always provide recovery suggestions for failures
 - Include error context in messages to user
 - Suggest rollback procedures when appropriate
-- Document any manual fixes required
 
 ---
-*Synkra AIOS Claude Code Configuration v2.0*
+*Vitascience Project Configuration v3.0*

@@ -8,7 +8,7 @@ Antes de comecar o desenvolvimento, configure o projeto no ClickUp:
 /project:clickup-criar "Nome do Projeto"   # cria projeto (List) no ClickUp
 ```
 
-Depois de gerar a documentacao (PRD, epics) via agentes AIOS:
+Depois de gerar a documentacao (PRD, epics):
 
 ```
 /project:clickup-popular                    # cria epics + tasks no ClickUp
