@@ -39,3 +39,6 @@ logs/
 
 # ClickUp project state (IDs internos)
 .clickup/
+
+# TurboPack Test Artifacts
+.turbo/
