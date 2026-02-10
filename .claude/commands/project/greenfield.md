@@ -1,7 +1,7 @@
 # /project:greenfield - Criar projeto do zero (greenfield)
 
 ## Descricao
-Fluxo completo para iniciar um novo projeto: discovery, setup GitHub, PRD, arquitetura, sharding em epics e setup ClickUp. Ao final, o projeto esta pronto para a primeira sprint.
+Fluxo completo para iniciar um novo projeto: discovery, setup GitHub, PRD, arquitetura, sharding em epics, criacao de beads issues e sync opcional com ClickUp. Ao final, o projeto esta pronto para a primeira sprint.
 
 ## Parametro
 $ARGUMENTS = nome do projeto (ex: "VitaOS", "Atendimento IA") ou vazio para modo interativo
@@ -382,9 +382,9 @@ O fluxo tem 6 passos sequenciais. Cada passo gera artefatos (docs, configs, task
 
 ---
 
-### Passo 5: Sharding (PRD → Epics)
+### Passo 5: Sharding (PRD → Epics + Beads)
 
-**Objetivo:** Fragmentar o PRD em arquivos individuais por epic.
+**Objetivo:** Fragmentar o PRD em arquivos individuais por epic e criar beads issues.
 
 1. **Ler `docs/prd.md`** e extrair cada epic.
 
@@ -432,7 +432,33 @@ O fluxo tem 6 passos sequenciais. Cada passo gera artefatos (docs, configs, task
    - Valores validos: 1, 2, 3, 5, 8, 13, 21
    - Se alguma story tem 21: sugerir dividir em stories menores
 
-5. **Exibir resumo**:
+5. **Criar beads issues para cada epic e story**:
+
+   Para cada epic:
+   ```bash
+   bd create --title="Epic N: Nome" --type=feature --priority=1 \
+     --description="[descricao do epic]"
+   ```
+
+   Para cada story dentro do epic:
+   ```bash
+   bd create --title="N.M: Nome da Story" --type=task --priority=PRIORIDADE \
+     --description="[acceptance criteria e notas]"
+   ```
+
+   Configurar dependencias entre stories:
+   ```bash
+   bd dep add $STORY_ID $EPIC_ID  # Story depende do epic
+   bd dep add $STORY_B $STORY_A   # Story B depende de Story A (se sequencial)
+   ```
+
+   **Mapeamento de prioridade:**
+   - Estimativa 1-2 → P3 (Low)
+   - Estimativa 3-5 → P2 (Medium)
+   - Estimativa 8 → P1 (High)
+   - Estimativa 13-21 → P0 (Critical, considerar dividir)
+
+6. **Exibir resumo**:
    ```
    Sharding concluido:
      docs/prd/epic-1-autenticacao.md (4 stories, 18 pts)
@@ -440,49 +466,51 @@ O fluxo tem 6 passos sequenciais. Cada passo gera artefatos (docs, configs, task
      docs/prd/epic-3-api-core.md (3 stories, 13 pts)
      docs/prd/index.md (indice)
 
+   Beads issues criados:
+     3 epics + 12 stories = 15 issues
+     Dependencias configuradas: 18 edges
+
    Total: 12 stories, 52 pontos
-   Pronto para popular o ClickUp!
    ```
 
 ---
 
-### Passo 6: ClickUp Setup
+### Passo 6: Beads + ClickUp Setup
 
-**Objetivo:** Criar projeto, epics e tasks no ClickUp. Organizar sprint 1.
+**Objetivo:** Verificar beads issues criados no Passo 5, gerar grafo de dependencias, e opcionalmente sync com ClickUp.
 
-1. **Verificar `.env`** tem `CLICKUP_API_KEY`:
-   - Se nao tem: mostrar instrucoes para obter token
-   - Se tem: testar conexao
-
-2. **Executar fluxo ClickUp** (delegar para comandos existentes):
-
-   a. **Criar projeto:**
+1. **Verificar beads issues** criados no Passo 5:
+   ```bash
+   bd stats
+   bd list --json
    ```
-   Executar logica do /project:clickup-criar "$NOME_PROJETO"
-   ```
-   - Cria List no ClickUp
-   - Salva `.clickup/project.json`
 
-   b. **Popular com epics e tasks:**
+2. **Gerar grafo de dependencias**:
+   ```bash
+   bv --export-graph .bv/project-graph.html
+   bv --export-md .bv/project-report.md
    ```
-   Executar logica do /project:clickup-popular
-   ```
-   - Le `docs/prd/epic-*.md`
-   - Cria epics como tasks pai
-   - Cria stories como subtasks
-   - Preenche Fibonacci
 
-   c. **Organizar sprint 1:**
+3. **Rodar triage para validar** o planejamento:
+   ```bash
+   bv --robot-triage --format json
+   bv --robot-plan --format json
    ```
-   Executar logica do /project:clickup-sprint planejar
-   ```
-   - Sugere quais stories entram na Sprint 1
-   - Baseado em prioridade e pontos
+   - Verificar que o critical path faz sentido
+   - Verificar que nao ha ciclos
+   - Confirmar top picks para sprint 1
 
-3. **Se ClickUp nao estiver configurado** (sem API key):
-   - Mostrar resumo do que SERIA criado
-   - Salvar tasks localmente para criar depois
-   - Continuar sem bloquear o fluxo
+4. **Sync com ClickUp** (opcional):
+
+   Se `CLICKUP_API_KEY` configurado em `.env`:
+   ```
+   Executar logica do /project:beads-sync push
+   ```
+   - Cria tasks no ClickUp baseado nos beads
+   - Mapeia IDs em `.beads/clickup-mapping.json`
+   - Preenche Fibonacci e Sprint no ClickUp
+
+   Se ClickUp nao configurado → pular silenciosamente. Beads e autossuficiente.
 
 ---
 
@@ -491,16 +519,14 @@ O fluxo tem 6 passos sequenciais. Cada passo gera artefatos (docs, configs, task
 Ao completar todos os 6 passos, exibir dashboard final:
 
 ```
-╭─────────────────────────────────────────────────╮
-│  🚀 Projeto Greenfield Criado!                  │
-╰─────────────────────────────────────────────────╯
+=== Projeto Greenfield Criado! ===
 
-📂 Repositorio
+Repositorio:
    URL: https://github.com/org/nome
    Branch: develop (default)
    CI: GitHub Actions configurado
 
-📄 Documentacao Gerada
+Documentacao Gerada:
    docs/project-brief.md
    docs/prd.md
    docs/prd/epic-1-autenticacao.md
@@ -512,17 +538,22 @@ Ao completar todos os 6 passos, exibir dashboard final:
    docs/architecture/database.md
    docs/architecture/api.md
 
-📋 ClickUp
-   Projeto: [Projeto] Nome
-   Epics: 4
-   Stories: 15
-   Total: 52 pontos
-   Sprint 1: 5 stories (18 pts)
+Beads (task tracking):
+   Issues: N epics + M stories = Total
+   Dependencias: X edges
+   Critical Path: Y steps
+   Grafo: .bv/project-graph.html
 
-⚡ Proximos Passos
+ClickUp (se configurado):
+   Synced: N tasks
+   Mapping: .beads/clickup-mapping.json
+
+Proximos Passos:
    1. Revisar docs gerados e ajustar se necessario
-   2. /project:iniciar TASK_ID  (comecar primeira task)
-   3. Desenvolver → /project:testar → /project:enviar
+   2. /project:triage              (ver recomendacoes)
+   3. /project:iniciar BEAD_ID     (comecar primeira task)
+   4. Desenvolver → /project:testar → /project:enviar
+   5. /project:graph               (visualizar dependencias)
 ```
 
 ---
@@ -536,7 +567,8 @@ Ao completar todos os 6 passos, exibir dashboard final:
 - O comando e interativo: faz perguntas em cada passo e espera confirmacao
 - Cada passo pode ser ajustado antes de prosseguir
 - Se o usuario cancelar em qualquer ponto, os artefatos ja gerados ficam salvos
-- Se o ClickUp nao estiver configurado, os passos 1-5 funcionam normalmente
+- Requer `bd` (beads) e `bv` (beads viewer) instalados
+- Beads e a fonte primaria de task tracking; ClickUp e opcional (sync via `/project:beads-sync`)
 - O scaffold do projeto (Passo 2) adapta-se a stack escolhida pelo usuario
 - Estimativas Fibonacci sao geradas automaticamente mas apresentadas para aprovacao
 - Todo o output e em portugues (PT-BR)

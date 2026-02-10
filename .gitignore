@@ -37,3 +37,11 @@ logs/
 
 # TurboPack Test Artifacts
 .turbo/
+
+# bv (beads viewer) local config and caches
+.bv/
+
+# Beads export artifacts (generated, not committed)
+beads-dashboard.html
+beads-report.md
+bv-pages/

@@ -19,11 +19,22 @@ Comandos rapidos que integram Git + ClickUp + GitHub:
 
 | Comando | O que faz |
 |---------|-----------|
-| `/project:iniciar TASK_ID` | Cria branch, move task para "doing" |
-| `/project:enviar` | Push + cria PR + move task para "in review" |
+| `/project:iniciar BEAD_ID` | Busca bead, cria branch, marca in_progress (ClickUp sync opcional) |
+| `/project:enviar` | Push + cria PR + label in-review no bead (ClickUp sync opcional) |
 | `/project:corrigir` | Le feedback do PR e aplica correcoes |
 | `/project:testar` | Roda lint, testes, build |
-| `/project:status` | Dashboard: git + ClickUp + PR + sprint |
+| `/project:status` | Dashboard unificado: beads triage + grafo + git + PR |
+| `/project:triage` | Recomendacoes inteligentes via bv (PageRank, critical path) |
+| `/project:graph` | Visualizar grafo de dependencias (HTML, Mermaid, plan, insights) |
+
+**Sync (beads <-> ClickUp):**
+
+| Comando | O que faz |
+|---------|-----------|
+| `/project:beads-sync` | Sync bidirecional beads <-> ClickUp (full) |
+| `/project:beads-sync push` | Push beads → ClickUp (criar/atualizar tasks) |
+| `/project:beads-sync pull` | Pull ClickUp → beads (importar tasks do PM) |
+| `/project:beads-sync status` | Dashboard de sync sem chamar API |
 
 ## Estrutura ClickUp
 
@@ -85,6 +96,7 @@ ClickUp helpers estao em `.claude/lib/clickup/`:
 - `pm-adapter-factory.js` - Factory que seleciona adapter via `.pm-config.yaml`
 - `local-adapter.js` - Adapter local (standalone sem PM tool externo)
 - `tool-resolver.js` - Resolucao de ferramentas MCP
+- `beads-clickup-sync.js` - Sync bidirecional beads <-> ClickUp (push/pull/full)
 
 ## Documentacao do Fluxo
 
