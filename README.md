@@ -1,5 +1,8 @@
 # Vitascience AI Squad Template
 
+[![Beads Dashboard](https://img.shields.io/badge/dashboard-beads%20viewer-blue?logo=github)](https://moiraphill.github.io/frankflow-ai-squad/)
+[![Deploy Dashboard](https://github.com/moiraphill/frankflow-ai-squad/actions/workflows/deploy-dashboard.yml/badge.svg)](https://github.com/moiraphill/frankflow-ai-squad/actions/workflows/deploy-dashboard.yml)
+
 Template de desenvolvimento para equipes de IA da Vitascience, com integracao completa entre **ClickUp**, **GitHub**, **CodeRabbit** e **Claude Code**.
 
 ## Quick Start
@@ -61,8 +64,9 @@ cp .env.example .env
 │   └── workflows/                 # Workflows multi-step
 ├── .devcontainer/                 # Docker dev environment
 ├── .github/
-│   ├── workflows/ci.yml           # CI: lint + test + build
-│   └── PULL_REQUEST_TEMPLATE.md   # Template de PR
+│   ├── workflows/ci.yml               # CI: lint + test + build
+│   ├── workflows/deploy-dashboard.yml # Deploy beads dashboard to Pages
+│   └── PULL_REQUEST_TEMPLATE.md       # Template de PR
 ├── fluxo-trabalho-scrum/          # Documentacao do workflow
 │   ├── 01-guia-rapido.md          # Cheat sheet
 │   ├── 02-workflow-completo.md    # Passo a passo detalhado
@@ -151,7 +155,8 @@ CLICKUP_DEFAULT_LIST_ID=901325201581
 | **GitHub** | Codigo, PRs, CI/CD |
 | **CodeRabbit** | Review automatico de codigo (PT-BR) |
 | **Claude Code** | IDE com agentes IA |
-| **GitHub Actions** | CI (lint + test + build) |
+| **GitHub Actions** | CI (lint + test + build) + Dashboard deploy |
+| **Beads + bv** | Issue tracking local + dashboard visual |
 | **Docker/Codespaces** | Ambiente de dev reproduzivel |
 
 ## Documentacao
