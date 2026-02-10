@@ -17,6 +17,7 @@
     "security-compliance@claude-code-workflows": true,
     "cicd-automation@claude-code-workflows": true,
     "full-stack-orchestration@claude-code-workflows": true,
-    "observability-monitoring@claude-code-workflows": true
+    "observability-monitoring@claude-code-workflows": true,
+    "beads@beads-marketplace": true
   }
 }
