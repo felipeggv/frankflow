@@ -1,71 +1,107 @@
-# /project:iniciar - Iniciar trabalho em uma task do ClickUp
+# /project:iniciar - Iniciar trabalho em uma task
 
 ## Descricao
-Prepara o ambiente para trabalhar em uma task: atualiza develop, cria branch, move task para "doing" no ClickUp.
+Prepara o ambiente para trabalhar em uma task: busca detalhes no beads, cria branch, marca como in_progress. Sync opcional com ClickUp.
 
 ## Parametro
-$ARGUMENTS = ID da task no ClickUp (ex: abc123) ou URL da task
+$ARGUMENTS = Bead ID (ex: frankflow-ai-squad-6nw) ou ClickUp task ID (ex: abc123)
 
 ## Fluxo
 
-1. **Extrair task ID** do argumento fornecido (aceitar ID puro, URL do ClickUp, ou #ID)
-2. **Buscar dados da task** via ClickUp API:
+### Passo 1: Identificar a task
+
+1. **Detectar tipo do argumento**:
+   - Se comeca com o prefixo do projeto (ex: `frankflow-ai-squad-`) → e bead ID
+   - Se e alfanumerico curto (ex: `abc123`) → tentar como bead ID
+   - Se vazio → rodar `bv --robot-next --format json` e sugerir o top pick
+
+2. **Se bead ID** → buscar detalhes:
    ```bash
-   curl -s -H "Authorization: $CLICKUP_API_KEY" \
-     "https://api.clickup.com/api/v2/task/$TASK_ID"
-   ```
-3. **Mostrar resumo da task** para o dev confirmar:
-   - Nome da task
-   - Status atual
-   - Sprint e Fibonacci
-   - Descricao (resumida)
-
-4. **Atualizar repositorio**:
-   ```bash
-   git checkout develop
-   git pull origin develop
+   bd show $BEAD_ID --json
    ```
 
-5. **Criar branch**:
-   - Formato: `feature/TASKID-descricao-curta`
-   - Sanitizar nome (lowercase, hifens, sem caracteres especiais)
-   ```bash
-   git checkout -b feature/$TASK_ID-$NOME_SANITIZADO
-   ```
+### Passo 2: Mostrar resumo para confirmacao
 
-6. **Mover task para "doing"** no ClickUp:
-   ```bash
-   curl -s -X PUT \
-     -H "Authorization: $CLICKUP_API_KEY" \
-     -H "Content-Type: application/json" \
-     -d '{"status":"doing"}' \
-     "https://api.clickup.com/api/v2/task/$TASK_ID"
-   ```
+```
+Task: $TITLE
+ID: $BEAD_ID
+Tipo: $TYPE | Prioridade: $PRIORITY
+Status: $STATUS
+Dependencias: $DEP_COUNT bloqueando, $DEPENDENT_COUNT dependem desta
+```
 
-7. **Preencher campo GitHub Branch** no ClickUp:
-   ```bash
-   curl -s -X POST \
-     -H "Authorization: $CLICKUP_API_KEY" \
-     -H "Content-Type: application/json" \
-     -d '{"value":"feature/TASKID-nome"}' \
-     "https://api.clickup.com/api/v2/task/$TASK_ID/field/9795bc9d-a01d-4db0-9aff-01309e3f9953"
-   ```
+Se a task tiver blockers nao resolvidos, avisar:
+```
+⚠️  Esta task tem N blockers nao resolvidos.
+Quer continuar mesmo assim? [s/N]
+```
 
-8. **Exibir resumo**:
-   ```
-   Task: [nome]
-   Branch: feature/TASKID-nome
-   Status: doing
-   Pronto para desenvolver!
-   ```
+### Passo 3: Atualizar repositorio
 
-## Variaveis de ambiente necessarias
-- `CLICKUP_API_KEY` - Token da API ClickUp (do .env)
+```bash
+git checkout develop
+git pull origin develop
+```
 
-## Custom Field IDs
-- GitHub Branch: `9795bc9d-a01d-4db0-9aff-01309e3f9953`
+Se `develop` nao existir, usar `main`.
+
+### Passo 4: Criar branch
+
+- Extrair short ID do bead (ultimos 3 chars do hash, ex: `6nw`)
+- Sanitizar titulo (lowercase, hifens, sem especiais, max 40 chars)
+- Formato: `feature/$SHORT_ID-$TITULO_SANITIZADO`
+
+```bash
+git checkout -b feature/$SHORT_ID-$TITULO_SANITIZADO
+```
+
+Exemplo: `feature/6nw-adaptar-project-iniciar`
+
+### Passo 5: Marcar como in_progress no beads
+
+```bash
+bd update $BEAD_ID --status=in_progress
+```
+
+### Passo 6: Sync com ClickUp (opcional)
+
+Se `CLICKUP_API_KEY` estiver configurado E a task tiver mapping no ClickUp:
+1. Mover status para "doing" no ClickUp
+2. Preencher campo GitHub Branch
+
+```bash
+# Status
+curl -s -X PUT \
+  -H "Authorization: $CLICKUP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"doing"}' \
+  "https://api.clickup.com/api/v2/task/$CLICKUP_TASK_ID"
+
+# Branch field
+curl -s -X POST \
+  -H "Authorization: $CLICKUP_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"value":"feature/SHORT_ID-nome"}' \
+  "https://api.clickup.com/api/v2/task/$CLICKUP_TASK_ID/field/9795bc9d-a01d-4db0-9aff-01309e3f9953"
+```
+
+Se ClickUp nao configurado → pular silenciosamente (nao bloquear).
+
+### Passo 7: Exibir resumo
+
+```
+Task: $TITLE
+Bead: $BEAD_ID
+Branch: feature/$SHORT_ID-$TITULO
+Status: in_progress
+ClickUp: synced (ou: nao configurado)
+
+Pronto para desenvolver!
+```
 
 ## Notas
-- Se a task ja estiver em "doing", avisar mas continuar
+- Se a task ja estiver em `in_progress`, avisar mas continuar
 - Se ja existir branch com esse nome, perguntar se quer usar a existente
-- Carregar variaveis do `.env` na raiz do projeto
+- Prioridade de fonte: beads > ClickUp mapping > ClickUp API
+- Carregar variaveis do `.env` se existir
+- Se argumento vazio, usar `bv --robot-next` para sugerir a task com maior score

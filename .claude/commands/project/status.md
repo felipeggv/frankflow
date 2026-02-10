@@ -1,80 +1,131 @@
 # /project:status - Mostrar status do projeto e task atual
 
 ## Descricao
-Exibe uma visao geral do estado atual: branch, task no ClickUp, PR, CI, e progresso da sprint.
+Exibe dashboard unificado: beads triage, grafo de dependencias, status git, PR, e opcionalmente sprint ClickUp.
 
 ## Parametro
-$ARGUMENTS = (opcional) "sprint" para ver toda a sprint, ou task ID especifico
+$ARGUMENTS = (opcional):
+- (vazio) → dashboard completo
+- `triage` → focar em recomendacoes do bv
+- `graph` → focar em metricas do grafo
+- `sprint` → focar em progresso da sprint (requer ClickUp)
 
 ## Fluxo
 
-1. **Status Git local**:
-   ```bash
-   BRANCH=$(git branch --show-current)
-   git status --short
-   git log --oneline -3
-   ```
+### Passo 1: Status Git local
 
-2. **Extrair task ID** da branch (se estiver em feature/):
-   ```bash
-   TASK_ID=$(echo $BRANCH | sed 's/feature\///' | cut -d'-' -f1)
-   ```
+```bash
+BRANCH=$(git branch --show-current)
+git status --short
+git log --oneline -3
+```
 
-3. **Buscar task no ClickUp** (se task ID disponivel):
-   ```bash
-   curl -s -H "Authorization: $CLICKUP_API_KEY" \
-     "https://api.clickup.com/api/v2/task/$TASK_ID"
-   ```
-   - Nome, status, assignee, sprint, fibonacci
+### Passo 2: Beads Triage (fonte primaria)
 
-4. **Verificar PR** (se existir):
-   ```bash
-   gh pr view $BRANCH --json number,title,url,state,reviewDecision,statusCheckRollup 2>/dev/null
-   ```
-   - Status do PR (open/merged/closed)
-   - CI checks (pass/fail/pending)
-   - Review decision (approved/changes_requested/pending)
+Rodar triage do beads viewer:
+```bash
+bv --robot-triage --format json
+```
 
-5. **Se argumento = "sprint"**, buscar todas as tasks da sprint atual:
-   ```bash
-   curl -s -H "Authorization: $CLICKUP_API_KEY" \
-     "https://api.clickup.com/api/v2/list/$LIST_ID/task?custom_fields=[{\"field_id\":\"86968805-f11c-4b39-af40-5881050fc994\",\"operator\":\"=\",\"value\":\"Sprint N\"}]"
-   ```
+Extrair do JSON:
+- `quick_ref.open_count` → total aberto
+- `quick_ref.actionable_count` → prontas para trabalhar
+- `quick_ref.blocked_count` → bloqueadas
+- `quick_ref.in_progress_count` → em andamento
+- `quick_ref.top_picks` → top 3 recomendacoes com scores
+- `recommendations` → lista completa com breakdown
+- `quick_wins` → vitrinhas rapidas
+- `blockers_to_clear` → blockers criticos
 
-6. **Exibir dashboard**:
+### Passo 3: Beads Insights (metricas do grafo)
 
-   ```
-   === Status do Projeto ===
+```bash
+bv --robot-insights --format json
+```
 
-   Git:
-     Branch: feature/abc123-api-login
-     Mudancas: 3 arquivos modificados
-     Ultimo commit: feat: adiciona endpoint login
+Extrair metricas-chave:
+- Total de nodes e edges
+- Critical path length
+- Ciclos detectados (se houver)
+- Issues com maior PageRank (mais influentes)
 
-   ClickUp:
-     Task: Criar API de login (#abc123)
-     Status: doing
-     Sprint: Sprint 2
-     Pontos: 5
+### Passo 4: Task atual (se em branch feature/)
 
-   GitHub PR:
-     PR #42: feat: implementa login
-     CI: passing
-     Review: pending
-     URL: https://github.com/...
+Se estiver em branch `feature/<id>-...`:
+```bash
+# Extrair short ID da branch
+SHORT_ID=$(echo $BRANCH | sed -E 's/feature\/([a-z0-9]+)-.*/\1/')
+bd search "$SHORT_ID" --json
+```
 
-   Sprint 2:
-     Done: 8 pts | Doing: 5 pts | Ready: 3 pts
-     Progresso: [========--] 50%
-   ```
+Mostrar detalhes da task atual:
+- Titulo, status, prioridade
+- Dependencias (bloqueando / dependem desta)
+- Labels
 
-## Variaveis de ambiente necessarias
-- `CLICKUP_API_KEY` - Token da API ClickUp
+### Passo 5: GitHub PR (se existir)
 
-## Custom Field IDs
-- Sprint: `86968805-f11c-4b39-af40-5881050fc994`
+```bash
+gh pr view $BRANCH --json number,title,url,state,reviewDecision,statusCheckRollup 2>/dev/null
+```
+
+- Status do PR (open/merged/closed)
+- CI checks (pass/fail/pending)
+- Review decision (approved/changes_requested/pending)
+
+### Passo 6: Exibir dashboard
+
+```
+=== Project Status Dashboard ===
+
+Git:
+  Branch: feature/6nw-adaptar-project-iniciar
+  Changes: 3 files modified
+  Last commit: feat: adapt iniciar command
+
+Beads:
+  Open: 17 | In Progress: 4 | Blocked: 12 | Done: 2
+  Ready to work: 7
+
+Current Task:
+  frankflow-ai-squad-6nw: 2.1 Adaptar /project:iniciar
+  Status: in_progress | Priority: P1
+  Blocks: frankflow-ai-squad-m27 (2.2 enviar)
+
+Top Recommendations (bv triage):
+  1. [0.85] frankflow-ai-squad-6nw - 2.1 Adaptar iniciar (in progress)
+  2. [0.72] frankflow-ai-squad-ijy - 2.3 Adaptar status
+  3. [0.65] frankflow-ai-squad-w7q - 2.5 Criar triage
+
+Quick Wins:
+  - frankflow-ai-squad-jn8: 2.6 Criar /project:graph (low complexity)
+
+Blockers to Clear:
+  (nenhum)
+
+GitHub PR:
+  Nenhum PR aberto para esta branch
+
+Graph Health:
+  Nodes: 18 | Edges: 22 | Critical Path: 5
+  Cycles: 0
+
+Next Action:
+  → Continuar trabalhando em frankflow-ai-squad-6nw
+```
+
+### Passo 7: ClickUp Sprint (opcional)
+
+Se `CLICKUP_API_KEY` configurado:
+```bash
+curl -s -H "Authorization: $CLICKUP_API_KEY" \
+  "https://api.clickup.com/api/v2/list/$LIST_ID/task"
+```
+
+Se nao configurado → pular silenciosamente.
 
 ## Notas
-- Se nao estiver em branch feature/, mostrar apenas status git e sprint geral
-- Carregar variaveis do `.env`
-- Formatar output de maneira clara e concisa
+- Beads e a fonte primaria de dados; ClickUp e complementar (sync opcional)
+- Se `bv` nao estiver instalado, fallback para `bd list` + `bd stats`
+- O dashboard deve ser rapido (<2s total)
+- Usar cores/formatacao markdown para destaque

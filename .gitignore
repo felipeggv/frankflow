@@ -21,24 +21,27 @@ Thumbs.db
 *.swp
 *.swo
 
-# Environment & Secrets (AIOS)
+# Environment & Secrets
 *.key
 *.pem
 
-# Dependencies (AIOS)
-node_modules
-
-# Build & Logs (AIOS)
+# Logs
 *.log
 logs/
 
-# AIOS Local (AIOS)
-.aios-core/local/
+# Local settings
 .claude/settings.local.json
-.aios/install-log.txt
 
 # ClickUp project state (IDs internos)
 .clickup/
 
 # TurboPack Test Artifacts
 .turbo/
+
+# bv (beads viewer) local config and caches
+.bv/
+
+# Beads export artifacts (generated, not committed)
+beads-dashboard.html
+beads-report.md
+bv-pages/

@@ -480,6 +480,6 @@ COMMIT_AUTO_PUSH=false         # Auto-push after commit
 
 ---
 
-**Maintained By**: AIOS Framework
+**Maintained By**: Project Framework
 **Version**: 1.0.0
 **Last Updated**: 2026-02-08

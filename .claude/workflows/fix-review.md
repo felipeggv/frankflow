@@ -159,7 +159,7 @@ Ready for re-review!
 
 **If blocked**:
 - Comment on PR: "Working on this, need [X]"
-- Move task to "blocked" in ClickUp
+- Mark bead as blocked: `bd update BEADID --status blocked`
 - Notify reviewer
 
 ---

@@ -20,6 +20,10 @@ echo ">> Setting up Claude Code MCP Servers..."
 echo ">> Adding Repomix MCP server..."
 claude mcp add repomix -- npx -y repomix --mcp
 
+# Add docs-mcp-server MCP (documentation fetcher/indexer)
+echo ">> Adding docs-mcp-server MCP..."
+claude mcp add docs-mcp-server -- npx -y @arabold/docs-mcp-server@latest mcp --protocol stdio
+
 # Verify MCP was added
 echo ">> Verifying installed MCP servers..."
 claude mcp list
