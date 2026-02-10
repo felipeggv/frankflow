@@ -1,7 +1,7 @@
 # /project:enviar - Criar PR e atualizar status
 
 ## Descricao
-Faz commit final, push, cria Pull Request no GitHub e atualiza o bead com label "in-review". Sync opcional com ClickUp.
+Faz commit final, push, cria Pull Request no GitHub e atualiza o bead com label in-review. Sync opcional com ClickUp.
 
 ## Parametro
 $ARGUMENTS = mensagem opcional do PR (se vazio, gerar automaticamente)
@@ -116,7 +116,7 @@ Se ClickUp nao configurado → pular silenciosamente.
 ```
 PR criado: $PR_URL
 Bead: $BEAD_ID (label: in-review)
-ClickUp: synced ✓ (ou: nao configurado)
+ClickUp: synced (ou: nao configurado)
 
 Aguardando CI + review
 ```

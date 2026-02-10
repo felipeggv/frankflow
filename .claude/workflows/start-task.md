@@ -1,6 +1,6 @@
 # Workflow: Start Task
 
-Decision tree for starting work on a ClickUp task.
+Decision tree for starting work on a bead (task).
 
 ---
 
@@ -14,43 +14,42 @@ User wants to start working on a task.
 
 ```
 Start Task
-    │
-    ├─ Have Task ID?
-    │   ├─ Yes → Go to step 2
-    │   └─ No → Show available tasks
-    │           └─ User picks one → Got Task ID
-    │
-    ├─ Is task in ClickUp?
-    │   ├─ Yes → Go to step 3
-    │   └─ No → ERROR: Task not found
-    │
-    ├─ Task status = backlog/ready?
-    │   ├─ Yes → Go to step 4
-    │   ├─ No (doing) → Task already in progress
-    │   │   └─ Branch exists? → Switch to branch
-    │   └─ No (other) → ERROR: Can't start from this status
-    │
-    ├─ On develop branch?
-    │   ├─ Yes → Go to step 5
-    │   └─ No → Uncommitted changes?
-    │       ├─ Yes → Stash or commit first
-    │       └─ No → Checkout develop
-    │
-    ├─ Develop up-to-date?
-    │   ├─ Yes → Go to step 6
-    │   └─ No → git pull origin develop
-    │
-    ├─ Create feature branch
-    │   └─ Name: feature/TASKID-description
-    │       └─ Extract description from task title
-    │
-    ├─ Update ClickUp
-    │   ├─ Status: → doing
-    │   ├─ GitHub Branch: → branch name
-    │   └─ Start timer (if enabled)
-    │
-    └─ Show task details & checklist
-        └─ DONE ✓
+    |
+    +- Have Bead ID?
+    |   +- Yes -> Go to step 2
+    |   +- No -> Show available beads
+    |           +- User picks one -> Got Bead ID
+    |
+    +- Is bead found?
+    |   +- Yes -> Go to step 3
+    |   +- No -> ERROR: Bead not found
+    |
+    +- Bead status = open/ready?
+    |   +- Yes -> Go to step 4
+    |   +- No (in_progress) -> Task already in progress
+    |   |   +- Branch exists? -> Switch to branch
+    |   +- No (other) -> ERROR: Can't start from this status
+    |
+    +- On develop branch?
+    |   +- Yes -> Go to step 5
+    |   +- No -> Uncommitted changes?
+    |       +- Yes -> Stash or commit first
+    |       +- No -> Checkout develop
+    |
+    +- Develop up-to-date?
+    |   +- Yes -> Go to step 6
+    |   +- No -> git pull origin develop
+    |
+    +- Create feature branch
+    |   +- Name: feature/BEADID-description
+    |       +- Extract description from bead title
+    |
+    +- Update bead
+    |   +- bd update BEADID --status in_progress
+    |   +- bd update BEADID --branch <branch name>
+    |
+    +- Show bead details & checklist
+        +- DONE
 ```
 
 ---
@@ -58,7 +57,7 @@ Start Task
 ## Commands
 
 ```bash
-/project:iniciar TASKID
+/project:iniciar BEAD_ID
 ```
 
 ---
@@ -69,48 +68,48 @@ Start Task
 User: /project:iniciar abc123
 
 Claude:
-  1. Fetching task...
-     ✓ Found: "Implement user login"
+  1. Fetching bead...
+     - Found: "Implement user login"
 
   2. Checking status...
-     ✓ Status: ready (can start)
+     - Status: ready (can start)
 
   3. Preparing workspace...
-     ✓ On develop branch
-     ✓ Up-to-date with remote
+     - On develop branch
+     - Up-to-date with remote
 
   4. Creating branch...
-     ✓ Created: feature/abc123-user-login
+     - Created: feature/abc123-user-login
 
-  5. Updating ClickUp...
-     ✓ Status: ready → doing
-     ✓ GitHub Branch updated
+  5. Updating bead...
+     - Status: ready -> in_progress
+     - Branch field updated
 
-  Task Details:
+  Bead Details:
   - Estimation: 5 points
   - Sprint: Sprint 2
   - Checklist: 4 items
 
-  Ready to code! 🚀
+  Ready to code!
 ```
 
 ---
 
 ## Error Handling
 
-### Task Not Found
+### Bead Not Found
 ```
-❌ Task abc123 not found in ClickUp
+Bead abc123 not found
 
 Verify:
-  - Task ID is correct
-  - Task exists in configured space
-  - API key has access
+  - Bead ID is correct
+  - Bead exists in the project
+  - Run: bd list
 ```
 
 ### Already In Progress
 ```
-⚠️  Task is already "doing"
+Bead is already "in_progress"
 
 Existing branch: feature/abc123-user-login
 
@@ -124,7 +123,7 @@ Choose: [1/2/3]
 
 ### Uncommitted Changes
 ```
-⚠️  You have uncommitted changes
+You have uncommitted changes
 
 Options:
   1. Commit changes: /project:commit
@@ -144,4 +143,4 @@ Used by:
 
 ---
 
-**Version**: 1.0.0
+**Version**: 2.0.0

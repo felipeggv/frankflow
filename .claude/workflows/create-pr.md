@@ -35,11 +35,10 @@ Comprehensive PR creation workflow with validations.
   - [ ] No WIP commits
   - [ ] Branch up-to-date with develop
 
-- [ ] **ClickUp**
-  - [ ] Task in "doing" status
-  - [ ] Sprint field set
-  - [ ] Estimation set
-  - [ ] GitHub Branch field filled
+- [ ] **Beads**
+  - [ ] Bead in "in_progress" status
+  - [ ] Bead has estimation set
+  - [ ] Branch field matches current branch
 
 ---
 
@@ -49,7 +48,7 @@ Comprehensive PR creation workflow with validations.
 ```bash
 git status
 git add .
-/project:commit "feat: final implementation #TASKID"
+/project:commit "feat: final implementation #BEADID"
 ```
 
 ### 2. Pre-Flight Validation
@@ -68,7 +67,7 @@ git add .
 - Check PR description complete
 - Verify reviewers assigned
 - Confirm CI started
-- ClickUp updated
+- Bead updated via `bd sync`
 
 ---
 
@@ -88,8 +87,8 @@ Brief description of changes (1-2 sentences)
 - [ ] Integration tests passing
 - [ ] Manual testing completed
 
-## ClickUp Task
-Task: #TASKID - [Task Title](URL)
+## Bead
+Bead: #BEADID - [Bead Title]
 
 ## Checklist
 - [ ] Code follows style guidelines
@@ -120,6 +119,12 @@ gh pr checks --watch
 /project:corrigir
 ```
 
+### Update Bead
+```bash
+bd update BEADID --status in_review
+bd update BEADID --pr <PR_URL>
+```
+
 ---
 
 ## Decision Points
@@ -127,16 +132,16 @@ gh pr checks --watch
 ### Should I create PR now?
 
 **YES if:**
-- ✅ Feature complete
-- ✅ Tests passing
-- ✅ Self-review done
-- ✅ Ready for team review
+- Feature complete
+- Tests passing
+- Self-review done
+- Ready for team review
 
 **NO if:**
-- ❌ Still implementing
-- ❌ Tests failing
-- ❌ Known bugs
-- ❌ Not ready for feedback
+- Still implementing
+- Tests failing
+- Known bugs
+- Not ready for feedback
 
 ### Draft PR vs Regular PR?
 
@@ -173,7 +178,7 @@ Solutions:
   1. git pull origin develop
   2. Resolve conflicts in editor
   3. git add .
-  4. git commit -m "chore: resolve conflicts #TASKID"
+  4. git commit -m "chore: resolve conflicts #BEADID"
   5. git push
 ```
 
@@ -215,4 +220,4 @@ Solutions:
 - `gh pr view` - View PR
 - `gh pr checks` - Check CI status
 
-**Version**: 1.0.0
+**Version**: 2.0.0

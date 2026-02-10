@@ -148,7 +148,7 @@ validate_commit_message() {
 
 ### 2. Task ID Presence (BLOCKING)
 
-**Rule**: Every commit MUST reference a ClickUp task
+**Rule**: Every commit MUST reference a task ID
 
 **Validation**:
 ```bash
@@ -174,7 +174,7 @@ validate_task_id() {
 
 Current: "${message}"
 
-Every commit must reference a ClickUp task.
+Every commit must reference a task ID.
 
 🔧 Auto-detected from branch: #${task_id}
 
@@ -212,7 +212,7 @@ validate_no_secrets() {
     'BEGIN RSA PRIVATE KEY'
     'Bearer [A-Za-z0-9-._~+/]+'
     'ghp_[A-Za-z0-9]{36}'  # GitHub Personal Access Token
-    'pk_[a-z0-9]{32}'      # ClickUp API Key
+    'pk_[a-z0-9]{32}'      # API Key (pk_ prefix)
   )
 
   for pattern in "${secrets_patterns[@]}"; do

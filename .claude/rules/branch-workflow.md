@@ -56,7 +56,7 @@ release/vX.Y.Z               ← Release preparation
 
 **Components**:
 - `type`: One of: feature, bugfix, hotfix, release
-- `taskid`: ClickUp task ID (alphanumeric)
+- `taskid`: Task ID (alphanumeric)
 - `description`: Kebab-case description (lowercase, hyphens)
 
 **Regex Validation**:
@@ -361,12 +361,11 @@ fi
 **What happens**:
 1. Verify current branch is `develop`
 2. Pull latest `develop`
-3. Extract task info from ClickUp
+3. Extract task info from bead
 4. Generate branch name: `feature/TASKID-description`
 5. Validate branch name format
 6. Create and checkout branch
-7. Update ClickUp status to "doing"
-8. Update ClickUp "GitHub Branch" field
+7. Mark bead as in_progress
 
 **Manual**:
 ```bash
@@ -405,8 +404,7 @@ git checkout -b feature/abc123-user-login
 2. Push branch if not pushed
 3. Create PR with template
 4. Auto-assign reviewers
-5. Update ClickUp status to "in review"
-6. Update ClickUp "GitHub PR" field
+5. Label bead as in-review
 
 ---
 
@@ -422,7 +420,6 @@ git checkout -b feature/abc123-user-login
 1. Squash all commits into one
 2. Merge to `develop`
 3. Delete feature branch on GitHub
-4. Update ClickUp status to "done"
 
 ---
 

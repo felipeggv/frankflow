@@ -91,7 +91,7 @@ Examples:
 ---
 
 #### 3. Task ID Reference
-**Rule**: All commits must reference a ClickUp task ID
+**Rule**: All commits must reference a task ID
 
 **Validation**:
 ```bash
@@ -108,7 +108,7 @@ Current: "${message}"
 Required: Include #TASKID at the end
 
 🔧 Add task ID:
-   Current task: #${CURRENT_TASK_ID} (from ClickUp context)
+   Current task: #${CURRENT_TASK_ID} (from current context)
 
    Suggested: "${message} #${CURRENT_TASK_ID}"
 ```
@@ -270,67 +270,6 @@ Or recreate PR:
 
 ---
 
-#### 2. ClickUp Task Status
-**Rule**: Task must be in "doing" or "in review" status
-
-**Validation**:
-```bash
-task_status=$(curl -s -H "Authorization: $CLICKUP_API_KEY" \
-  "https://api.clickup.com/api/v2/task/${TASK_ID}" | jq -r .status.status)
-
-if [[ "$task_status" != "doing" && "$task_status" != "in review" ]]; then
-  BLOCK: "ClickUp task status is '${task_status}'"
-fi
-```
-
-**Error Message**:
-```
-❌ BLOCKED: ClickUp task #${TASK_ID} is in '${task_status}' status
-
-Required status: 'doing' or 'in review'
-
-🔧 Update ClickUp:
-   /project:clickup-sync
-
-Or manually move task to 'doing' in ClickUp
-```
-
----
-
-#### 3. Required Custom Fields
-**Rule**: ClickUp task must have all required fields filled
-
-**Required Fields**:
-- GitHub Branch
-- Sprint
-- Fibonacci (estimation)
-
-**Validation**:
-```bash
-# Check each required field
-for field in "GitHub Branch" "Sprint" "Fibonacci"; do
-  value=$(jq -r ".custom_fields[] | select(.name==\"$field\") | .value" task.json)
-  if [[ -z "$value" || "$value" == "null" ]]; then
-    BLOCK: "Missing required field: $field"
-  fi
-done
-```
-
-**Error Message**:
-```
-❌ BLOCKED: ClickUp task missing required fields
-
-Missing:
-  - GitHub Branch: ${current_branch}
-  - Sprint: (not set)
-  - Fibonacci: (not set)
-
-🔧 Auto-fill:
-   /project:clickup-sync  # Updates all fields automatically
-```
-
----
-
 ## 🛡️ Auto-Fix Capabilities
 
 Claude Code can automatically fix these issues:
@@ -342,8 +281,6 @@ Claude Code can automatically fix these issues:
 | Missing task ID | Add current task ID from context |
 | Outdated branch | Pull and rebase from develop |
 | Linting errors | Run `npm run lint:fix` |
-| ClickUp out of sync | Update via API |
-| Missing custom fields | Fill with git context |
 
 ---
 
@@ -420,7 +357,6 @@ validate_git_workflow() {
 
 - [Conventional Commits](https://www.conventionalcommits.org/)
 - [Git Flow](https://nvie.com/posts/a-successful-git-branching-model/)
-- [ClickUp API](https://clickup.com/api/)
 
 ---
 

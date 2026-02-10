@@ -1,7 +1,7 @@
 # /project:iniciar - Iniciar trabalho em uma task
 
 ## Descricao
-Prepara o ambiente para trabalhar em uma task: busca detalhes no beads, cria branch, marca como "in_progress". Sync opcional com ClickUp.
+Prepara o ambiente para trabalhar em uma task: busca detalhes no beads, cria branch, marca como in_progress. Sync opcional com ClickUp.
 
 ## Parametro
 $ARGUMENTS = Bead ID (ex: frankflow-ai-squad-6nw) ou ClickUp task ID (ex: abc123)
@@ -12,24 +12,13 @@ $ARGUMENTS = Bead ID (ex: frankflow-ai-squad-6nw) ou ClickUp task ID (ex: abc123
 
 1. **Detectar tipo do argumento**:
    - Se comeca com o prefixo do projeto (ex: `frankflow-ai-squad-`) → e bead ID
-   - Se e alfanumerico curto (ex: `abc123`) → tentar como bead ID primeiro, depois ClickUp
-   - Se e URL do ClickUp → extrair task ID
+   - Se e alfanumerico curto (ex: `abc123`) → tentar como bead ID
    - Se vazio → rodar `bv --robot-next --format json` e sugerir o top pick
 
 2. **Se bead ID** → buscar detalhes:
    ```bash
    bd show $BEAD_ID --json
    ```
-
-3. **Se ClickUp task ID** (fallback):
-   - Verificar se existe mapeamento em `.beads/clickup-mapping.json`
-   - Se mapeado → usar o bead ID correspondente
-   - Se nao mapeado → buscar na API ClickUp e criar bead:
-     ```bash
-     curl -s -H "Authorization: $CLICKUP_API_KEY" \
-       "https://api.clickup.com/api/v2/task/$TASK_ID"
-     ```
-     Criar bead com `bd create` e salvar no mapping.
 
 ### Passo 2: Mostrar resumo para confirmacao
 
@@ -105,7 +94,7 @@ Task: $TITLE
 Bead: $BEAD_ID
 Branch: feature/$SHORT_ID-$TITULO
 Status: in_progress
-ClickUp: synced ✓ (ou: nao configurado)
+ClickUp: synced (ou: nao configurado)
 
 Pronto para desenvolver!
 ```

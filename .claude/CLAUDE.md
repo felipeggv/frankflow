@@ -1,53 +1,52 @@
-# Vitascience - ClickUp + GitHub Integration
+# Vitascience - Beads + ClickUp + GitHub Integration
 
-Voce esta trabalhando no repositorio de desenvolvimento da Vitascience, com integracao completa entre ClickUp (gestao), GitHub (codigo), CodeRabbit (review) e Claude Code (desenvolvimento).
+Voce esta trabalhando no repositorio de desenvolvimento da Vitascience, com integracao completa entre **beads** (operacional, devs/agentes), **ClickUp** (visual, PMs/stakeholders), **GitHub** (codigo), **CodeRabbit** (review) e **Claude Code** (desenvolvimento).
+
+## Arquitetura de duas camadas
+
+- **beads** (`bd` CLI) = camada operacional. Devs e agentes usam para criar, atualizar e fechar issues. Storage em git.
+- **ClickUp** = camada visual. PMs e stakeholders acompanham progresso, sprints e estimativas.
+- **`/project:beads-sync`** = sincronizacao bidirecional entre as duas camadas.
 
 ## Comandos /project:
 
-Comandos rapidos que integram Git + ClickUp + GitHub:
-
-**Setup do projeto (ClickUp):**
-
-| Comando | O que faz |
-|---------|-----------|
-| `/project:clickup-criar "Nome"` | Cria projeto (List) no ClickUp ou conecta a existente |
-| `/project:clickup-popular` | Le docs shardados e cria epics + tasks no ClickUp |
-| `/project:clickup-sprint planejar` | Organiza tasks em sprints no ClickUp |
-| `/project:clickup-sync` | Sincroniza estado ClickUp <-> local, mostra progresso |
+Comandos rapidos que integram Git + beads + ClickUp + GitHub:
 
 **Dia a dia (desenvolvimento):**
 
 | Comando | O que faz |
 |---------|-----------|
-| `/project:iniciar BEAD_ID` | Busca bead, cria branch, marca in_progress (ClickUp sync opcional) |
-| `/project:enviar` | Push + cria PR + label in-review no bead (ClickUp sync opcional) |
+| `/project:iniciar BEAD_ID` | Busca bead, cria branch, marca in_progress (sync ClickUp opcional) |
+| `/project:enviar` | Push + cria PR + label in-review no bead (sync ClickUp opcional) |
 | `/project:corrigir` | Le feedback do PR e aplica correcoes |
 | `/project:testar` | Roda lint, testes, build |
 | `/project:status` | Dashboard unificado: beads triage + grafo + git + PR |
 | `/project:triage` | Recomendacoes inteligentes via bv (PageRank, critical path) |
 | `/project:graph` | Visualizar grafo de dependencias (HTML, Mermaid, plan, insights) |
 
-**Sync (beads <-> ClickUp):**
+**Setup e sync ClickUp (opcional):**
 
 | Comando | O que faz |
 |---------|-----------|
-| `/project:beads-sync` | Sync bidirecional beads <-> ClickUp (full) |
-| `/project:beads-sync push` | Push beads → ClickUp (criar/atualizar tasks) |
-| `/project:beads-sync pull` | Pull ClickUp → beads (importar tasks do PM) |
-| `/project:beads-sync status` | Dashboard de sync sem chamar API |
+| `/project:clickup-criar "Nome"` | Cria projeto (List) no ClickUp ou conecta a existente |
+| `/project:clickup-popular` | Le docs shardados e cria epics + tasks no ClickUp |
+| `/project:clickup-sprint planejar` | Organiza tasks em sprints no ClickUp |
+| `/project:clickup-sync` | Sincroniza estado ClickUp <-> local |
+| `/project:beads-sync` | Sync bidirecional beads <-> ClickUp |
 
-## Estrutura ClickUp
+## Issue Tracking (beads)
 
-```
-[Area] IA (folder 901312686022)
-├── Backlog Dev (list 901325201581)     <- intake geral
-├── [Projeto] Nome A                     <- tudo do projeto A
-└── [Projeto] Nome B                     <- tudo do projeto B
-```
+Issues sao gerenciadas via beads (`bd` CLI) com backup em git. Dashboard visual via `bv` (beads viewer).
 
-- **Cada List = um Projeto** com tudo dentro (tasks, sprints via campo)
-- **Status flow:** backlog → ready → doing → in review → blocked → testing → done
-- **Custom Fields:** Fibonacci (estimativa), Sprint (organizacao), GitHub Branch, GitHub PR
+### Comandos essenciais
+| Comando | O que faz |
+|---------|-----------|
+| `bd ready` | Mostra tasks prontas para trabalhar |
+| `bd create --title="..." --type=task` | Cria nova issue |
+| `bd update <id> --status=in_progress` | Inicia trabalho |
+| `bd close <id>` | Marca como completa |
+| `bd sync` | Sincroniza com git remote |
+| `bv` | Abre dashboard visual (TUI) |
 
 ## Regras de Desenvolvimento
 
@@ -58,11 +57,6 @@ Comandos rapidos que integram Git + ClickUp + GitHub:
 - Conventional Commits: `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`
 - Squash and Merge como padrao
 
-### ClickUp
-- **Sempre** mover status conforme progresso (doing → in review → done)
-- **Sempre** preencher GitHub Branch e GitHub PR na task
-- **Sempre** preencher Sprint e Fibonacci
-
 ### Pull Requests
 - Base: `develop` (nunca direto para `main`)
 - Titulo: `tipo: descricao #TASKID`
@@ -70,7 +64,7 @@ Comandos rapidos que integram Git + ClickUp + GitHub:
 
 ## Variaveis de Ambiente
 
-Carregar do `.env` na raiz:
+Carregar do `.env` na raiz (opcionais - necessarias apenas para sync com ClickUp):
 ```
 CLICKUP_API_KEY=pk_...
 CLICKUP_TEAM_ID=8403150
@@ -78,7 +72,9 @@ CLICKUP_SPACE_ID=55147424
 CLICKUP_FOLDER_IA_ID=901312686022
 ```
 
-## Custom Field IDs (referencia)
+Se nao configuradas, os comandos funcionam normalmente com beads-only.
+
+## Custom Field IDs (referencia ClickUp)
 
 | Campo | ID |
 |-------|-----|
@@ -87,22 +83,13 @@ CLICKUP_FOLDER_IA_ID=901312686022
 | GitHub Branch | `9795bc9d-a01d-4db0-9aff-01309e3f9953` |
 | GitHub PR | `b5f7989f-132d-432a-87c7-4a2b1c4a19d3` |
 
-## ClickUp Integration Library
+## Documentacao
 
-ClickUp helpers estao em `.claude/lib/clickup/`:
-- `clickup-helpers.js` - Funcoes de API (update status, description, comments)
-- `clickup-adapter.js` - Adapter padrao ClickUp (sync, pull, create stories)
-- `pm-adapter.js` - Interface base para adapters PM
-- `pm-adapter-factory.js` - Factory que seleciona adapter via `.pm-config.yaml`
-- `local-adapter.js` - Adapter local (standalone sem PM tool externo)
-- `tool-resolver.js` - Resolucao de ferramentas MCP
-- `beads-clickup-sync.js` - Sync bidirecional beads <-> ClickUp (push/pull/full)
-
-## Documentacao do Fluxo
-
-- `fluxo-trabalho-scrum/01-guia-rapido.md` - Cheat sheet diario
-- `fluxo-trabalho-scrum/02-workflow-completo.md` - Passo a passo detalhado
-- `fluxo-trabalho-scrum/03-ids-configuracao.md` - IDs e config tecnica
+- `.claude/commands/project/` - Definicoes dos comandos /project:*
+- `.claude/workflows/` - Workflows multi-step (start-task, create-pr, etc.)
+- `.claude/rules/` - Regras de enforcement (git, PR, commit, branch, ClickUp)
+- `.claude/lib/clickup/` - Integracao ClickUp (adapters, helpers, sync)
+- `fluxo-trabalho-scrum/` - Documentacao do workflow scrum
 
 ---
 
@@ -125,7 +112,7 @@ ClickUp helpers estao em `.claude/lib/clickup/`:
 ```
 .claude/
 ├── commands/project/  # /project:* command definitions
-├── lib/clickup/       # ClickUp integration library
+├── lib/clickup/       # ClickUp integration library (sync opcional)
 ├── rules/             # Enforcement rules (git, PR, commit, branch, ClickUp)
 ├── skills/project-*/  # Project skill definitions
 └── workflows/         # Multi-step workflow definitions
@@ -183,4 +170,4 @@ try {
 - Suggest rollback procedures when appropriate
 
 ---
-*Vitascience Project Configuration v3.0*
+*Vitascience Project Configuration v4.0*

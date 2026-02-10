@@ -8,7 +8,7 @@ $ARGUMENTS = (opcional):
 - (vazio) → dashboard completo
 - `triage` → focar em recomendacoes do bv
 - `graph` → focar em metricas do grafo
-- `sprint` → focar em progresso da sprint
+- `sprint` → focar em progresso da sprint (requer ClickUp)
 
 ## Fluxo
 
@@ -73,17 +73,7 @@ gh pr view $BRANCH --json number,title,url,state,reviewDecision,statusCheckRollu
 - CI checks (pass/fail/pending)
 - Review decision (approved/changes_requested/pending)
 
-### Passo 6: ClickUp Sprint (opcional)
-
-Se `CLICKUP_API_KEY` configurado:
-```bash
-curl -s -H "Authorization: $CLICKUP_API_KEY" \
-  "https://api.clickup.com/api/v2/list/$LIST_ID/task"
-```
-
-Se nao configurado → pular silenciosamente.
-
-### Passo 7: Exibir dashboard
+### Passo 6: Exibir dashboard
 
 ```
 === Project Status Dashboard ===
@@ -124,8 +114,18 @@ Next Action:
   → Continuar trabalhando em frankflow-ai-squad-6nw
 ```
 
+### Passo 7: ClickUp Sprint (opcional)
+
+Se `CLICKUP_API_KEY` configurado:
+```bash
+curl -s -H "Authorization: $CLICKUP_API_KEY" \
+  "https://api.clickup.com/api/v2/list/$LIST_ID/task"
+```
+
+Se nao configurado → pular silenciosamente.
+
 ## Notas
-- Beads e a fonte primaria de dados; ClickUp e complementar
+- Beads e a fonte primaria de dados; ClickUp e complementar (sync opcional)
 - Se `bv` nao estiver instalado, fallback para `bd list` + `bd stats`
 - O dashboard deve ser rapido (<2s total)
 - Usar cores/formatacao markdown para destaque

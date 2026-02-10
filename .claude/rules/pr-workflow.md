@@ -237,10 +237,6 @@ validate_pr_title() {
 - [ ] Integration tests passing
 - [ ] Manual testing performed
 
-## ClickUp Task
-<!-- Auto-filled -->
-Task: #TASKID - [Task Title](https://app.clickup.com/t/TASKID)
-
 ## Checklist
 - [ ] Code follows project style guidelines
 - [ ] Self-review completed
@@ -483,10 +479,9 @@ Reviewers requesting changes:
 After PR is merged:
 
 1. ✅ **Delete feature branch** (GitHub setting)
-2. ✅ **Update ClickUp** status to `done`
-3. ✅ **Close linked issues** (if `Closes #123` in description)
-4. ✅ **Notify in Slack** (if configured)
-5. ✅ **Tag release** (if release PR)
+2. ✅ **Close linked issues** (if `Closes #123` in description)
+3. ✅ **Notify in Slack** (if configured)
+4. ✅ **Tag release** (if release PR)
 
 ### Manual
 Developer should:
@@ -498,13 +493,7 @@ Developer should:
    git branch -d feature/TASKID-description
    ```
 
-2. **Verify ClickUp updated**:
-   ```bash
-   /project:clickup-sync
-   # Should show task as "done"
-   ```
-
-3. **Start next task**:
+2. **Start next task**:
    ```bash
    /project:status  # See next task in sprint
    /project:iniciar NEXT_TASK_ID

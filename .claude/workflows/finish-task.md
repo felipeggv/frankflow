@@ -14,45 +14,44 @@ Developer has finished coding and wants to create PR.
 
 ```
 Finish Task (Create PR)
-    │
-    ├─ Working tree clean?
-    │   ├─ Yes → Go to step 2
-    │   └─ No → Uncommitted changes
-    │       └─ Commit or stash first
-    │
-    ├─ Has commits?
-    │   ├─ Yes → Go to step 3
-    │   └─ No → ERROR: No work to submit
-    │
-    ├─ Run /project:validar
-    │   ├─ All pass → Go to step 4
-    │   ├─ Warnings → Ask user: continue?
-    │   └─ Errors → BLOCK: Fix issues first
-    │
-    ├─ Branch pushed to remote?
-    │   ├─ Yes → Go to step 5
-    │   └─ No → git push origin BRANCH
-    │
-    ├─ Generate PR template
-    │   ├─ Title: from commits
-    │   ├─ Body: summary + checklist
-    │   └─ Link ClickUp task
-    │
-    ├─ Assign reviewers
-    │   ├─ Auto-detect from files
-    │   ├─ Add CodeRabbit
-    │   └─ Team members
-    │
-    ├─ Create PR
-    │   └─ Base: develop
-    │
-    ├─ Update ClickUp
-    │   ├─ Status: doing → in review
-    │   ├─ GitHub PR: → PR URL
-    │   └─ Add comment with PR link
-    │
-    └─ Show PR URL & next steps
-        └─ DONE ✓
+    |
+    +- Working tree clean?
+    |   +- Yes -> Go to step 2
+    |   +- No -> Uncommitted changes
+    |       +- Commit or stash first
+    |
+    +- Has commits?
+    |   +- Yes -> Go to step 3
+    |   +- No -> ERROR: No work to submit
+    |
+    +- Run /project:validar
+    |   +- All pass -> Go to step 4
+    |   +- Warnings -> Ask user: continue?
+    |   +- Errors -> BLOCK: Fix issues first
+    |
+    +- Branch pushed to remote?
+    |   +- Yes -> Go to step 5
+    |   +- No -> git push origin BRANCH
+    |
+    +- Generate PR template
+    |   +- Title: from commits
+    |   +- Body: summary + checklist
+    |   +- Link bead
+    |
+    +- Assign reviewers
+    |   +- Auto-detect from files
+    |   +- Add CodeRabbit
+    |   +- Team members
+    |
+    +- Create PR
+    |   +- Base: develop
+    |
+    +- Update bead
+    |   +- bd update BEADID --status in_review
+    |   +- bd update BEADID --pr <PR_URL>
+    |
+    +- Show PR URL & next steps
+        +- DONE
 ```
 
 ---
@@ -69,24 +68,24 @@ Finish Task (Create PR)
 
 Before creating PR, verify:
 
-✅ **Git Workflow**
+**Git Workflow**
 - Not on protected branch
 - Branch name valid
 - All commits conventional
 - All commits have task ID
 - Up-to-date with develop
 
-✅ **ClickUp**
-- Task in "doing" status
+**Beads**
+- Bead in "in_progress" status
 - Required fields filled
 - Branch field matches
 
-✅ **CI/CD**
+**CI/CD**
 - Lint passing
 - Tests passing
 - Build succeeds
 
-✅ **Quality**
+**Quality**
 - No console.log
 - No debugger
 - No large files
@@ -101,23 +100,23 @@ User: /project:enviar
 
 Claude:
   1. Pre-flight checks...
-     ✓ Git workflow (7/7)
-     ✓ ClickUp sync (6/6)
-     ✓ CI checks (4/4)
-     ✓ Code quality (5/5)
+     - Git workflow (7/7)
+     - Beads sync (3/3)
+     - CI checks (4/4)
+     - Code quality (5/5)
 
   2. Pushing to remote...
-     ✓ Pushed 5 commits
+     - Pushed 5 commits
 
   3. Creating PR...
-     ✓ PR #456 created
+     - PR #456 created
 
   4. Assigning reviewers...
-     ✓ @backend-team, coderabbitai
+     - @backend-team, coderabbitai
 
-  5. Updating ClickUp...
-     ✓ Status: doing → in review
-     ✓ PR URL added
+  5. Updating bead...
+     - bd update BEADID --status in_review
+     - bd update BEADID --pr https://github.com/org/repo/pull/456
 
   PR: https://github.com/org/repo/pull/456
 
@@ -130,7 +129,7 @@ Claude:
 
 ### Pre-Flight Failed
 ```
-❌ Pre-flight checks failed
+Pre-flight checks failed
 
 Issues:
   - Tests failing (3 tests)
@@ -145,7 +144,7 @@ Fix:
 
 ### PR Already Exists
 ```
-⚠️  PR already exists for this branch
+PR already exists for this branch
 
 PR #456: feat: add user login #abc123
 
@@ -159,4 +158,4 @@ Choose: [1/2/3]
 
 ---
 
-**Version**: 1.0.0
+**Version**: 2.0.0
