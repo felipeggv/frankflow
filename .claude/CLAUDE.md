@@ -34,6 +34,197 @@ Comandos rapidos que integram Git + beads + ClickUp + GitHub:
 | `/project:clickup-sync` | Sincroniza estado ClickUp <-> local |
 | `/project:beads-sync` | Sync bidirecional beads <-> ClickUp |
 
+## Desenvolvimento Guiado (Navegacao Contextual)
+
+**REGRA CRITICA**: Ao desenvolver qualquer task, SEMPRE use o sistema de navegacao guiada para orientar o usuario.
+
+### Principio Fundamental
+
+O usuario tem acesso a MUITOS comandos, skills e workflows especializados. **Nao assuma** que ele sabe qual usar, quando ou por que. Em CADA etapa do desenvolvimento, mostre um **menu contextual** com opcoes disponiveis e recomendacoes.
+
+### Estrutura Obrigatoria em Cada Etapa
+
+```
+╭─────────────────────────────────────────────╮
+│ ✅ O que acabou de acontecer                │
+╰─────────────────────────────────────────────╯
+
+🎯 Onde voce esta agora
+   [contexto atual]
+
+📋 Opcoes disponiveis:
+
+┌─────────────────────────────────────────────┐
+│ 1️⃣  [OPCAO 1]                               │
+│    → [o que faz]                            │
+│    ⏱️  [tempo estimado LLM]                  │
+│    💬 Diga: "[comando]"                     │
+└─────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ 2️⃣  [OPCAO 2] (⭐ Recomendado)              │
+│    → [o que faz]                            │
+│    ⏱️  [tempo estimado LLM]                  │
+│    💬 Diga: "[comando]"                     │
+└─────────────────────────────────────────────┘
+
+⭐ RECOMENDACAO: [qual e por que]
+
+💬 O que voce quer fazer?
+```
+
+### Estimativas de Tempo (LLM, nao humano!)
+
+**IMPORTANTE**: Tempos sao baseados em execucao de LLM (vibe coding 100%), NAO tempo humano.
+
+| Operacao | Tempo LLM Real |
+|----------|----------------|
+| Analise + Brainstorm | ~2 min |
+| Arquivo simples (< 100 linhas) | ~1-2 min |
+| Arquivo complexo (> 100 linhas) | ~3-5 min |
+| Review 1 agent | ~1-2 min |
+| Review multi-agent (3+) | ~5-8 min |
+| Testes + typecheck | ~1 min |
+| Commit + push | ~30s |
+| **Task API simples** | **~8-12 min** |
+| **Task UI complexa** | **~20-30 min** |
+
+### Niveis de Automacao
+
+Oferecer ao usuario 3 opcoes (sempre mostre as 3):
+
+**Nivel 1: Piloto Automatico 🤖**
+```
+- Claude decide e executa tudo
+- Usuario aprova apenas no final
+- Mais rapido, menos controle
+```
+
+**Nivel 2: Guiado 🧭 (⭐ Padrao)**
+```
+- Menu contextual em cada etapa
+- Usuario escolhe proximo passo
+- Claude recomenda melhor caminho
+- Balanco velocidade/controle
+```
+
+**Nivel 3: Manual 🎮**
+```
+- Usuario chama cada skill manualmente
+- Claude apenas executa comandos
+- Maximo controle, mais lento
+```
+
+### Skills e Workflows Disponiveis
+
+Ao sugerir opcoes, considere (nao exaustivo):
+
+**Workflows Compound Engineering**:
+- `compound-engineering:workflows:brainstorm` - Explorar abordagens
+- `compound-engineering:workflows:plan` - Plano estruturado
+- `compound-engineering:workflows:work` - Execucao com qualidade
+- `compound-engineering:workflows:review` - Review multi-agent
+
+**Backend Development** (wshobson/agents):
+- `backend-development:feature-development` - Feature end-to-end
+- `backend-development:tdd-orchestrator` - TDD com agents
+
+**Full-Stack**:
+- `full-stack-orchestration:full-stack-feature` - Feature completa (BE+FE+DB)
+
+**Review Specialists**:
+- `git-pr-workflows:code-reviewer` - Review geral
+- `compound-engineering:review:typescript-pro` - TypeScript
+- `compound-engineering:review:kieran-rails-reviewer` - Rails
+- `backend-api-security:backend-security-coder` - Seguranca
+
+**Testing**:
+- `backend-development:test-automator` - Criacao de testes
+- `unit-testing:test-automator` - Testes automatizados
+
+**Debugging**:
+- `debugging-toolkit:debugger` - Debug especializado
+
+### Exemplo de Implementacao
+
+Ao iniciar task:
+
+```
+╭─────────────────────────────────────────────╮
+│ 📋 Task Iniciada: todolist-abc123           │
+│ 2.1: API - Listar Tarefas                   │
+╰─────────────────────────────────────────────╯
+
+✅ Feito:
+   • Branch: feature/todolist-abc123-api-listar
+   • Status: in_progress
+
+🎯 Proximos Passos:
+
+┌─────────────────────────────────────────────┐
+│ 1️⃣  RAPIDO: Implementacao Direta            │
+│    → Implemento sem workflow formal         │
+│    ⏱️  ~8-10 min (LLM)                       │
+│    💬 Diga: "implementa direto"             │
+└─────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ 2️⃣  GUIADO: Workflow Completo (⭐ Recomendo)│
+│    → Brainstorm→Plan→Work→Review            │
+│    → Skills: backend-development + reviews  │
+│    ⏱️  ~12-15 min (LLM)                      │
+│    💬 Diga: "workflow guiado"               │
+└─────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────┐
+│ 3️⃣  MANUAL: Voce comanda                    │
+│    → Voce escolhe cada skill                │
+│    💬 Ver: /help skills                     │
+└─────────────────────────────────────────────┘
+
+⭐ RECOMENDACAO: Guiado (opcao 2)
+   Primeira task de API - vale estabelecer padroes
+
+💬 Responda: 1, 2, 3 ou descreva o que quer
+```
+
+Apos cada etapa concluida, SEMPRE mostre proximo menu contextual.
+
+### Dashboard de Progresso
+
+Durante execucao longa (>5 min), mostre:
+
+```
+╭─────────────────────────────────────────────╮
+│ 🔄 Executando: [Task]                       │
+╰─────────────────────────────────────────────╯
+
+[████████████──────────] 60%
+
+✅ 1. Brainstorm              (~2 min)
+✅ 2. Estrutura base           (~2 min)
+🔄 3. Implementando endpoint   (em andamento)
+⏳ 4. Review                   (pendente)
+⏳ 5. Testar                   (pendente)
+```
+
+### Quando NAO Usar Navegacao Guiada
+
+- Comandos simples e obvios (bd list, bd stats)
+- Usuario explicitamente pede comando especifico
+- Contexto de debug urgente
+- Usuario ja conhece o fluxo e pede acao direta
+
+### Analise Contextual Automatica
+
+Antes de mostrar menu, SEMPRE analise:
+
+1. **Tipo de task**: API? UI? Refactoring? Bug?
+2. **Complexidade**: Simples (1 arquivo)? Complexa (multiplos)?
+3. **Stack**: Backend? Frontend? Fullstack?
+4. **Skills relevantes**: Quais agents/workflows aplicam?
+5. **Recomendacao**: Qual abordagem faz mais sentido?
+
 ## Issue Tracking (beads)
 
 Issues sao gerenciadas via beads (`bd` CLI) com backup em git. Dashboard visual via `bv` (beads viewer).
