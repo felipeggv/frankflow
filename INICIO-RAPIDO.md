@@ -215,6 +215,29 @@ Claude vai:
 
 ---
 
+## 🔧 Troubleshooting
+
+### Erro: "no beads database found" ao commitar
+
+**Sintoma**: Git commit falha pedindo beads database.
+
+**Causa**: Git hooks do beads tentam rodar, mas projeto não tem `.beads/` inicializado.
+
+**Solução**: Os hooks foram atualizados para pular automaticamente se `.beads/` não existir. Se ainda ocorrer:
+
+```bash
+# Opção 1: Commit sem hooks (temporário)
+git commit --no-verify -m "mensagem"
+
+# Opção 2: Verificar se hooks estão atualizados
+cat .git/hooks/pre-commit | grep "Check if beads is initialized"
+# Se não aparecer a verificação, os hooks precisam ser atualizados
+```
+
+**Nota**: No **frankflow-ai-squad** (template), beads não é necessário. Projetos criados com `/project:greenfield` já terão beads inicializado automaticamente.
+
+---
+
 ## 📖 Mais Recursos
 
 - **CLAUDE.md** - Documentação completa do framework
