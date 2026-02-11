@@ -8,6 +8,34 @@ Voce esta trabalhando no repositorio de desenvolvimento da Vitascience, com inte
 - **ClickUp** = camada visual. PMs e stakeholders acompanham progresso, sprints e estimativas.
 - **`/project:beads-sync`** = sincronizacao bidirecional entre as duas camadas.
 
+## Ferramentas Instaladas (Devcontainer)
+
+### CLIs
+| Ferramenta | Comando | O que faz |
+|-----------|---------|-----------|
+| beads | `bd` | Issue tracker git-backed (create, update, close, sync) |
+| beads viewer | `bv --robot-*` | Triage, planning, insights via grafo de dependencias |
+| beads MCP | MCP server `beads` | Acesso programatico via Claude Code |
+
+### Plugins Claude Code (29 habilitados)
+| Categoria | Plugins | Destaques |
+|-----------|---------|-----------|
+| Oficiais | code-review, feature-dev | Review e feature dev guiado |
+| Compound | compound-engineering | /brainstorm, /plan, /work, /review |
+| Beads | beads | Hooks: SessionStart (bd prime) |
+| Backend | backend-development, backend-api-security, api-scaffolding, api-testing-observability | Feature dev, TDD, security, API testing |
+| Testing | unit-testing, tdd-workflows | Test generation, TDD cycle |
+| Frontend | javascript-typescript, full-stack-orchestration | TS/JS, full-stack features |
+| Python | python-development | Python best practices, packaging |
+| DevOps | cicd-automation, observability-monitoring | CI/CD, monitoring |
+| Quality | code-refactoring, debugging-toolkit, security-compliance, developer-essentials | Refactoring, debug, compliance |
+| Database | database-design, database-migrations | Schema design, migrations |
+| Docs | code-documentation, llm-application-dev | Doc generation, LLM/RAG |
+| Git | git-pr-workflows, code-review-ai | Code review, PR workflows |
+| UI/UX | ui-design | Design systems, accessibility, responsive |
+| Review+ | comprehensive-review, performance-testing-review | Architect review, perf testing |
+| Sec+ | security-scanning | Threat modeling, STRIDE, SAST |
+
 ## Comandos /project:
 
 Comandos rapidos que integram Git + beads + ClickUp + GitHub:
@@ -115,35 +143,31 @@ Oferecer ao usuario 3 opcoes (sempre mostre as 3):
 - Maximo controle, mais lento
 ```
 
-### Skills e Workflows Disponiveis
+### Skills e Workflows Disponiveis (por Etapa)
 
-Ao sugerir opcoes, considere (nao exaustivo):
+Ao sugerir opcoes, considere os skills organizados por etapa do desenvolvimento:
 
-**Workflows Compound Engineering**:
-- `compound-engineering:workflows:brainstorm` - Explorar abordagens
-- `compound-engineering:workflows:plan` - Plano estruturado
-- `compound-engineering:workflows:work` - Execucao com qualidade
-- `compound-engineering:workflows:review` - Review multi-agent
+> Referencia completa: `docs/guides/tools-reference.md`
 
-**Backend Development** (wshobson/agents):
-- `backend-development:feature-development` - Feature end-to-end
-- `backend-development:tdd-orchestrator` - TDD com agents
+| Etapa | Skills/Comandos | Fonte |
+|-------|----------------|-------|
+| **Planejamento** | `compound-engineering:workflows:brainstorm`, `compound-engineering:workflows:plan` | compound |
+| **Issue Tracking** | `bd create`, `bd ready`, `bd update`, `bv --robot-triage` | beads/bv |
+| **Implementacao** | `backend-development:feature-development`, `full-stack-orchestration:full-stack-feature`, `api-scaffolding` | wshobson |
+| **Qualidade** | `compound-engineering:workflows:work`, `code-refactoring` | compound+wshobson |
+| **Review** | `compound-engineering:workflows:review`, `code-review-ai:ai-review`, `git-pr-workflows:code-reviewer`, `comprehensive-review` | compound+wshobson |
+| **Testes** | `unit-testing:test-automator`, `tdd-workflows:tdd-cycle` | wshobson |
+| **Debug** | `debugging-toolkit:debugger`, `debugging-toolkit:smart-debug` | wshobson |
+| **DevOps** | `cicd-automation:workflow-automate`, `observability-monitoring:monitor-setup` | wshobson |
+| **Seguranca** | `security-compliance:compliance-check`, `backend-api-security:backend-security-coder`, `security-scanning` | wshobson |
+| **UI/UX** | `ui-design:design-review`, `ui-design:accessibility-audit`, `ui-design:create-component` | wshobson |
+| **Perf** | `performance-testing-review:ai-review`, `performance-testing-review:multi-agent-review` | wshobson |
+| **Docs** | `code-documentation`, `llm-application-dev` | wshobson |
 
-**Full-Stack**:
-- `full-stack-orchestration:full-stack-feature` - Feature completa (BE+FE+DB)
-
-**Review Specialists**:
-- `git-pr-workflows:code-reviewer` - Review geral
+**Review Specialists** (escolher por stack):
 - `compound-engineering:review:typescript-pro` - TypeScript
 - `compound-engineering:review:kieran-rails-reviewer` - Rails
-- `backend-api-security:backend-security-coder` - Seguranca
-
-**Testing**:
-- `backend-development:test-automator` - Criacao de testes
-- `unit-testing:test-automator` - Testes automatizados
-
-**Debugging**:
-- `debugging-toolkit:debugger` - Debug especializado
+- `backend-api-security:backend-security-coder` - Seguranca de APIs
 
 ### Exemplo de Implementacao
 

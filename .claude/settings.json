@@ -1,6 +1,9 @@
 {
   "enabledPlugins": {
+    "code-review@claude-plugins-official": true,
+    "feature-dev@claude-plugins-official": true,
     "compound-engineering@every-marketplace": true,
+    "beads@beads-marketplace": true,
     "git-pr-workflows@claude-code-workflows": true,
     "code-review-ai@claude-code-workflows": true,
     "debugging-toolkit@claude-code-workflows": true,
@@ -18,6 +21,13 @@
     "cicd-automation@claude-code-workflows": true,
     "full-stack-orchestration@claude-code-workflows": true,
     "observability-monitoring@claude-code-workflows": true,
-    "beads@beads-marketplace": true
+    "code-refactoring@claude-code-workflows": true,
+    "tdd-workflows@claude-code-workflows": true,
+    "python-development@claude-code-workflows": true,
+    "code-documentation@claude-code-workflows": true,
+    "ui-design@claude-code-workflows": true,
+    "security-scanning@claude-code-workflows": true,
+    "comprehensive-review@claude-code-workflows": true,
+    "performance-testing-review@claude-code-workflows": true
   }
 }

@@ -24,6 +24,10 @@ claude mcp add repomix -- npx -y repomix --mcp
 echo ">> Adding docs-mcp-server MCP..."
 claude mcp add docs-mcp-server -- npx -y @arabold/docs-mcp-server@latest mcp --protocol stdio
 
+# Add beads MCP server (issue tracker integration)
+echo ">> Adding beads MCP server..."
+claude mcp add beads -- beads-mcp 2>/dev/null || true
+
 # Verify MCP was added
 echo ">> Verifying installed MCP servers..."
 claude mcp list
