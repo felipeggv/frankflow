@@ -132,7 +132,7 @@ Specialized development agents organized by domain.
 |--------|-----------|---------|
 | `debugging-toolkit` | `debugger`, `smart-debug` | Bug investigation |
 
-#### Database
+#### Database`
 | Plugin | Key Skills | Use For |
 |--------|-----------|---------|
 | `database-design` | Schema design | Database architecture |
