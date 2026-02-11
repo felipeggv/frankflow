@@ -17,6 +17,19 @@ Voce esta trabalhando no repositorio de desenvolvimento da Vitascience, com inte
 | beads viewer | `bv --robot-*` | Triage, planning, insights via grafo de dependencias |
 | beads MCP | MCP server `beads` | Acesso programatico via Claude Code |
 
+### MCP Servers
+| Server | Transporte | O que faz |
+|--------|-----------|-----------|
+| repomix | stdio | Exploracao eficiente de codebases (pack, grep, search) |
+| docs-mcp-server | HTTP (porta 6280) | Indexador de documentacao com Web UI e busca semantica |
+| beads | stdio | Issue tracker via MCP |
+
+**docs-mcp-server** roda como servico HTTP em background:
+- **Web UI**: http://localhost:6280 (gerenciar bibliotecas indexadas)
+- **MCP**: Claude Code conecta automaticamente via HTTP transport
+- **Embeddings**: Requer `OPENAI_API_KEY` no `.env` (opcional, melhora busca)
+- **Setup**: Cada dev copia `.env.example` para `.env` e adiciona sua key
+
 ### Plugins Claude Code (29 habilitados)
 | Categoria | Plugins | Destaques |
 |-----------|---------|-----------|

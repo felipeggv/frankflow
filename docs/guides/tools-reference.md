@@ -10,6 +10,7 @@ Reference for all development tools integrated in this project.
 |------|------|---------|
 | `bd` | CLI | Issue tracking with git storage (beads) |
 | `bv` | TUI | Visual dashboard for beads |
+| docs-mcp-server | MCP + Web UI | Documentation indexer with semantic search |
 | compound-engineering | Plugin | Multi-agent workflows (brainstorm, plan, work, review) |
 | wshobson/agents | Plugin (17x) | Specialized development agents |
 | `/project:*` | Skills | Project-specific workflows integrating all tools |
@@ -181,12 +182,76 @@ The `/project:*` commands orchestrate these tools automatically:
 
 ---
 
-## Installation
+## Docs MCP Server (Documentation Indexer)
 
-All tools are installed automatically via `.devcontainer/setup-beads-plugins.sh` when the devcontainer is created. To reinstall manually:
+Servidor local para indexar, buscar e consultar documentacao de bibliotecas. Roda em background no devcontainer com Web UI acessivel pelo navegador.
+
+### Acesso
+
+| Interface | URL | Descricao |
+|-----------|-----|-----------|
+| **Web UI** | http://localhost:6280 | Gerenciar bibliotecas, scrape docs, buscar |
+| **MCP (Claude Code)** | Automatico via HTTP | Claude usa as tools `search_docs`, `scrape_docs`, etc. |
+
+### Como usar a Web UI
+
+1. Abra http://localhost:6280 no navegador
+2. Clique em "Add Library" para indexar documentacao
+3. Cole a URL da documentacao (ex: `https://docs.python.org/3/`)
+4. O servidor faz scrape, indexa e disponibiliza para busca
+
+### Tools disponiveis via MCP (Claude Code)
+
+| Tool | O que faz |
+|------|-----------|
+| `search_docs` | Busca semantica na documentacao indexada |
+| `scrape_docs` | Indexa nova documentacao a partir de URL |
+| `list_libraries` | Lista bibliotecas indexadas |
+| `fetch_url` | Busca e converte URL para Markdown |
+| `find_version` | Detecta versao de biblioteca no projeto |
+
+### Configuracao de Embeddings (Busca Semantica)
+
+Sem configuracao, o servidor funciona com busca por texto (FTS). Para habilitar busca vetorial semantica (muito mais precisa):
+
+1. Copie `.env.example` para `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Edite `.env` e adicione sua OpenAI API key:
+   ```
+   OPENAI_API_KEY=sk-proj-sua-key-aqui
+   ```
+3. Rebuild o devcontainer (ou reinicie o servidor manualmente):
+   ```bash
+   pkill -f "docs-mcp-server.*--protocol http"
+   source .env && nohup npx -y @arabold/docs-mcp-server@latest --protocol http --host 127.0.0.1 --port 6280 > /tmp/docs-mcp-server.log 2>&1 &
+   ```
+
+Cada membro do time usa sua propria key. O arquivo `.env` esta no `.gitignore` e nao e commitado.
+
+### Logs e Troubleshooting
 
 ```bash
-./.devcontainer/setup-beads-plugins.sh
+cat /tmp/docs-mcp-server.log          # Ver log do servidor
+curl -s http://localhost:6280 | head   # Verificar se esta rodando
+cat /tmp/docs-mcp-server.pid          # PID do processo
+```
+
+Se o servidor nao estiver rodando:
+```bash
+nohup npx -y @arabold/docs-mcp-server@latest --protocol http --host 127.0.0.1 --port 6280 > /tmp/docs-mcp-server.log 2>&1 &
+```
+
+---
+
+## Installation
+
+All tools are installed automatically via `.devcontainer/setup-beads-plugins.sh` when the devcontainer is created. MCP servers are configured via `.devcontainer/setup-mcp.sh`. To reinstall manually:
+
+```bash
+./.devcontainer/setup-beads-plugins.sh   # Plugins (beads, bv, compound, etc.)
+./.devcontainer/setup-mcp.sh             # MCP servers (repomix, docs-mcp-server, beads)
 ```
 
 ### Verify Installation
@@ -195,9 +260,11 @@ All tools are installed automatically via `.devcontainer/setup-beads-plugins.sh`
 bd --version             # Beads CLI
 bv --version             # Beads Viewer
 claude plugin list       # All installed plugins
+claude mcp list          # All MCP servers
 ls .beads/               # Beads initialized
+curl -s localhost:6280   # Docs MCP Server running
 ```
 
 ---
 
-*Last Updated: 2026-02-10*
+*Last Updated: 2026-02-11*
