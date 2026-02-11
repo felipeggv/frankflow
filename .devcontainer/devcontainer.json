@@ -9,10 +9,14 @@
         "LANG": "en_US.UTF-8",
         "LC_ALL": "en_US.UTF-8"
     },
-    "forwardPorts": [5173],
+    "forwardPorts": [5173, 6280],
     "portsAttributes": {
         "5173": {
             "label": "Vite Dev Server",
+            "onAutoForward": "notify"
+        },
+        "6280": {
+            "label": "Docs MCP Server",
             "onAutoForward": "notify"
         }
     },
