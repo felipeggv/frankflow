@@ -1,0 +1,71 @@
+# Catalogo de MCP Servers
+# Usado pelo /squad:create para selecionar MCPs por dominio
+#
+# Campos:
+#   id: identificador do MCP
+#   category: universal | domain-specific
+#   transport: stdio | http
+#   description: descricao breve
+#   setup: como configurar/instalar
+#   domains: dominios onde e util
+
+servers:
+  # === UNIVERSAIS (sempre incluidos) ===
+  - id: repomix
+    category: universal
+    transport: stdio
+    description: "File exploration and codebase analysis"
+    setup: "npm install -g repomix (ou via npx)"
+    domains: ["*"]
+
+  - id: docs-mcp-server
+    category: universal
+    transport: http
+    port: 6280
+    description: "Documentation indexing with semantic search and Web UI"
+    setup: "npm install -g @nicepkg/gpt-runner (servico HTTP em background)"
+    domains: ["*"]
+
+  - id: beads
+    category: universal
+    transport: stdio
+    description: "Git-backed issue tracking via MCP"
+    setup: "Incluido no plugin beads@beads-marketplace"
+    domains: ["*"]
+
+  # === DOMAIN-SPECIFIC ===
+  - id: playwright
+    category: domain-specific
+    transport: stdio
+    description: "Browser automation, screenshots, web testing"
+    setup: "npx @anthropic/mcp-playwright"
+    domains: [software-development, marketing, qa]
+
+  - id: desktop-commander
+    category: domain-specific
+    transport: stdio
+    description: "Docker container operations via docker-gateway"
+    setup: "Docker MCP Toolkit"
+    domains: [software-development, devops]
+
+  # === DOCKER GATEWAY MCPs ===
+  - id: exa
+    category: domain-specific
+    transport: docker
+    description: "Web search, research, company/competitor analysis"
+    setup: "Via Docker MCP Toolkit (docker-gateway)"
+    domains: [research, marketing, legal, accounting]
+
+  - id: context7
+    category: domain-specific
+    transport: docker
+    description: "Library documentation lookup"
+    setup: "Via Docker MCP Toolkit (docker-gateway)"
+    domains: [software-development]
+
+  - id: apify
+    category: domain-specific
+    transport: docker
+    description: "Web scraping, social media data extraction"
+    setup: "Via Docker MCP Toolkit (docker-gateway)"
+    domains: [marketing, research, data-science]

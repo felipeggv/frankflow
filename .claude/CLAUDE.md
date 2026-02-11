@@ -75,6 +75,14 @@ Comandos rapidos que integram Git + beads + ClickUp + GitHub:
 | `/project:clickup-sync` | Sincroniza estado ClickUp <-> local |
 | `/project:beads-sync` | Sync bidirecional beads <-> ClickUp |
 
+**Squad Creator (criacao de squads para qualquer dominio):**
+
+| Comando | O que faz |
+|---------|-----------|
+| `/squad:create "Nome"` | Wizard interativo de 6 passos para criar squad de agentes IA |
+| `/squad:list` | Lista templates disponiveis e squads gerados |
+| `/squad:generate manifest.yaml` | Gera squad a partir de manifesto existente |
+
 ## Desenvolvimento Guiado (Navegacao Contextual)
 
 **REGRA CRITICA**: Ao desenvolver qualquer task, SEMPRE use o sistema de navegacao guiada para orientar o usuario.
@@ -314,9 +322,15 @@ Se nao configuradas, os comandos funcionam normalmente com beads-only.
 ## Documentacao
 
 - `.claude/commands/project/` - Definicoes dos comandos /project:*
+- `.claude/commands/squad/` - Definicoes dos comandos /squad:* (Squad Creator)
 - `.claude/workflows/` - Workflows multi-step (start-task, create-pr, etc.)
 - `.claude/rules/` - Regras de enforcement (git, PR, commit, branch, ClickUp)
 - `.claude/lib/clickup/` - Integracao ClickUp (adapters, helpers, sync)
+- `squads/core/` - Componentes universais do framework de squads
+- `squads/templates/` - Templates de dominio (software-dev, accounting, etc.)
+- `squads/catalog/` - Catalogo de plugins, MCPs e roles
+- `squads/output/` - Squads gerados (gitignored)
+- `docs/guides/` - Guias (squad-creation, template-authoring, tools-reference)
 - `fluxo-trabalho-scrum/` - Documentacao do workflow scrum
 
 ---
@@ -340,10 +354,17 @@ Se nao configuradas, os comandos funcionam normalmente com beads-only.
 ```
 .claude/
 ├── commands/project/  # /project:* command definitions
+├── commands/squad/    # /squad:* command definitions (Squad Creator)
 ├── lib/clickup/       # ClickUp integration library (sync opcional)
 ├── rules/             # Enforcement rules (git, PR, commit, branch, ClickUp)
-├── skills/project-*/  # Project skill definitions
+├── skills/            # Skill definitions (project-*, squad-create)
 └── workflows/         # Multi-step workflow definitions
+
+squads/
+├── core/              # Universal squad components (base CLAUDE.md, commands, rules)
+├── templates/         # Domain templates (software-dev, accounting)
+├── catalog/           # Plugin, MCP and roles catalog (YAML)
+└── output/            # Generated squads (gitignored)
 
 docs/
 ├── stories/           # Development stories (numbered)

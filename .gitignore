@@ -45,3 +45,6 @@ logs/
 beads-dashboard.html
 beads-report.md
 bv-pages/
+
+# Squad generator output (generated, not committed)
+squads/output/

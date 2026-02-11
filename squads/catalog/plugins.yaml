@@ -1,0 +1,188 @@
+# Catalogo de Plugins Claude Code
+# Usado pelo /squad:create para selecionar plugins por dominio
+#
+# Campos:
+#   id: identificador do plugin
+#   marketplace: fonte do plugin
+#   domains: lista de dominios onde o plugin e util ("*" = qualquer)
+#   category: universal | cross-domain | domain-specific
+#   description: descricao breve
+
+plugins:
+  # === UNIVERSAIS (sempre incluidos) ===
+  - id: compound-engineering
+    marketplace: every-marketplace
+    domains: ["*"]
+    category: universal
+    description: "Brainstorm, plan, work, review workflows"
+
+  - id: beads
+    marketplace: beads-marketplace
+    domains: ["*"]
+    category: universal
+    description: "Git-backed issue tracking with dependency graphs"
+
+  # === OFICIAIS ===
+  - id: code-review
+    marketplace: claude-plugins-official
+    domains: [software-development]
+    category: domain-specific
+    description: "Official code review plugin"
+
+  - id: feature-dev
+    marketplace: claude-plugins-official
+    domains: [software-development]
+    category: domain-specific
+    description: "Guided feature development"
+
+  # === CROSS-DOMAIN (uteis em multiplos dominios) ===
+  - id: python-development
+    marketplace: claude-code-workflows
+    domains: [software-development, data-science, accounting, research, automation]
+    category: cross-domain
+    description: "Python scripting, data processing, automation"
+
+  - id: code-documentation
+    marketplace: claude-code-workflows
+    domains: [software-development, research, accounting, legal]
+    category: cross-domain
+    description: "Technical documentation generation"
+
+  - id: comprehensive-review
+    marketplace: claude-code-workflows
+    domains: ["*"]
+    category: cross-domain
+    description: "Multi-perspective review (adaptable to any domain)"
+
+  - id: debugging-toolkit
+    marketplace: claude-code-workflows
+    domains: [software-development, data-science, automation]
+    category: cross-domain
+    description: "Debugging and troubleshooting"
+
+  - id: developer-essentials
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Git, monorepo, auth patterns"
+
+  - id: llm-application-dev
+    marketplace: claude-code-workflows
+    domains: [software-development, data-science, research, marketing]
+    category: cross-domain
+    description: "LLM/RAG applications, prompt engineering"
+
+  - id: security-compliance
+    marketplace: claude-code-workflows
+    domains: [software-development, legal, healthcare, finance]
+    category: cross-domain
+    description: "Security audits, compliance checks"
+
+  # === SOFTWARE-DEV SPECIFIC ===
+  - id: git-pr-workflows
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Git workflow and PR automation"
+
+  - id: code-review-ai
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "AI-powered code review"
+
+  - id: javascript-typescript
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "JavaScript/TypeScript development"
+
+  - id: backend-development
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Backend feature development with TDD"
+
+  - id: backend-api-security
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "API security and authentication"
+
+  - id: database-design
+    marketplace: claude-code-workflows
+    domains: [software-development, data-science]
+    category: domain-specific
+    description: "Database schema design"
+
+  - id: database-migrations
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Database migration strategies"
+
+  - id: api-scaffolding
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "API project scaffolding (FastAPI, Django, GraphQL)"
+
+  - id: api-testing-observability
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "API testing and documentation"
+
+  - id: unit-testing
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Unit test generation and debugging"
+
+  - id: cicd-automation
+    marketplace: claude-code-workflows
+    domains: [software-development, devops]
+    category: domain-specific
+    description: "CI/CD pipeline automation"
+
+  - id: full-stack-orchestration
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Full-stack feature orchestration"
+
+  - id: observability-monitoring
+    marketplace: claude-code-workflows
+    domains: [software-development, devops]
+    category: domain-specific
+    description: "Monitoring, tracing, alerting"
+
+  - id: code-refactoring
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Code refactoring and modernization"
+
+  - id: tdd-workflows
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Test-driven development workflows"
+
+  - id: ui-design
+    marketplace: claude-code-workflows
+    domains: [software-development, marketing]
+    category: domain-specific
+    description: "UI design, accessibility, responsive design"
+
+  - id: security-scanning
+    marketplace: claude-code-workflows
+    domains: [software-development, devops]
+    category: domain-specific
+    description: "Security scanning, threat modeling"
+
+  - id: performance-testing-review
+    marketplace: claude-code-workflows
+    domains: [software-development]
+    category: domain-specific
+    description: "Performance testing and review"

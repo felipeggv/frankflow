@@ -1,0 +1,176 @@
+# Biblioteca de Roles Predefinidos por Dominio
+# Usado pelo /squad:create para sugerir roles adequados ao dominio
+#
+# Cada role define: id, nome, descricao, foco, plugins sugeridos
+
+domains:
+  software-development:
+    description: "Desenvolvimento de software, APIs, aplicacoes web/mobile"
+    roles:
+      - id: fullstack-dev
+        name: "Desenvolvedor Fullstack"
+        description: "Implementacao end-to-end, APIs, frontend, testes"
+        focus: ["feature-development", "api-design", "testing"]
+        plugins: [backend-development, javascript-typescript, full-stack-orchestration]
+
+      - id: backend-dev
+        name: "Desenvolvedor Backend"
+        description: "APIs, microservicos, banco de dados"
+        focus: ["api-design", "database", "security"]
+        plugins: [backend-development, backend-api-security, database-design]
+
+      - id: frontend-dev
+        name: "Desenvolvedor Frontend"
+        description: "UI/UX, componentes, design system"
+        focus: ["ui-components", "responsive-design", "accessibility"]
+        plugins: [javascript-typescript, ui-design]
+
+      - id: devops
+        name: "DevOps Engineer"
+        description: "CI/CD, deploy, monitoring"
+        focus: ["ci-cd", "deployment", "monitoring"]
+        plugins: [cicd-automation, observability-monitoring]
+
+      - id: qa
+        name: "QA Engineer"
+        description: "Testes, qualidade, performance"
+        focus: ["testing", "quality-assurance", "performance"]
+        plugins: [unit-testing, tdd-workflows, security-scanning]
+
+  accounting:
+    description: "Contabilidade, fiscal, departamento pessoal"
+    roles:
+      - id: fiscal
+        name: "Especialista Fiscal"
+        description: "Apuracao de impostos, SPED, NFe, DCTF, obrigacoes acessorias"
+        focus: ["fiscal-compliance", "tax-calculation", "sped"]
+        plugins: [python-development, code-documentation]
+
+      - id: contabil
+        name: "Analista Contabil"
+        description: "Balancetes, DRE, conciliacao bancaria, auditoria"
+        focus: ["financial-statements", "reconciliation", "audit"]
+        plugins: [comprehensive-review, python-development]
+
+      - id: dp
+        name: "Especialista DP"
+        description: "Folha de pagamento, eSocial, ferias, rescisao"
+        focus: ["payroll", "esocial", "labor-law"]
+        plugins: [python-development]
+
+      - id: controller
+        name: "Controller"
+        description: "Planejamento financeiro, orcamento, indicadores"
+        focus: ["financial-planning", "budget", "kpis"]
+        plugins: [python-development, comprehensive-review]
+
+  legal:
+    description: "Escritorio juridico, compliance, contratos"
+    roles:
+      - id: advogado-civil
+        name: "Advogado Civilista"
+        description: "Contratos, responsabilidade civil, propriedade"
+        focus: ["contracts", "civil-law", "litigation"]
+        plugins: [code-documentation, comprehensive-review]
+
+      - id: advogado-trab
+        name: "Advogado Trabalhista"
+        description: "Reclamatoria, acordos, compliance trabalhista"
+        focus: ["labor-law", "compliance", "agreements"]
+        plugins: [code-documentation, comprehensive-review]
+
+      - id: compliance
+        name: "Analista de Compliance"
+        description: "LGPD, regulatorio, politicas internas"
+        focus: ["data-privacy", "regulatory", "policies"]
+        plugins: [security-compliance, comprehensive-review]
+
+      - id: paralegal
+        name: "Paralegal"
+        description: "Pesquisa jurisprudencial, prazos, protocolo"
+        focus: ["research", "deadlines", "document-management"]
+        plugins: [code-documentation]
+
+  marketing:
+    description: "Marketing digital, conteudo, analytics"
+    roles:
+      - id: content-creator
+        name: "Criador de Conteudo"
+        description: "Posts, artigos, copywriting, SEO"
+        focus: ["content-creation", "seo", "copywriting"]
+        plugins: [code-documentation, llm-application-dev]
+
+      - id: social-media
+        name: "Social Media Manager"
+        description: "Gestao de redes sociais, calendario editorial"
+        focus: ["social-media", "scheduling", "engagement"]
+        plugins: [code-documentation]
+
+      - id: analyst
+        name: "Analista de Marketing"
+        description: "Metricas, campanhas, ROI, A/B testing"
+        focus: ["analytics", "campaigns", "roi"]
+        plugins: [python-development, comprehensive-review]
+
+      - id: designer
+        name: "Designer"
+        description: "Criacao visual, identidade, UI para campanhas"
+        focus: ["visual-design", "branding", "campaign-assets"]
+        plugins: [ui-design]
+
+  healthcare:
+    description: "Saude, clinicas, pesquisa medica"
+    roles:
+      - id: clinician
+        name: "Clinico"
+        description: "Protocolos clinicos, prontuarios, prescricoes"
+        focus: ["clinical-protocols", "medical-records", "prescriptions"]
+        plugins: [code-documentation, comprehensive-review]
+
+      - id: researcher
+        name: "Pesquisador"
+        description: "Estudos clinicos, analise de dados, publicacoes"
+        focus: ["clinical-studies", "data-analysis", "publications"]
+        plugins: [python-development, code-documentation]
+
+      - id: compliance-health
+        name: "Compliance em Saude"
+        description: "LGPD saude, ANVISA, regulatorio"
+        focus: ["health-privacy", "regulatory", "audits"]
+        plugins: [security-compliance, comprehensive-review]
+
+  education:
+    description: "Educacao, e-learning, gestao escolar"
+    roles:
+      - id: instructor
+        name: "Instrutor"
+        description: "Criacao de conteudo educacional, avaliacoes"
+        focus: ["content-creation", "assessments", "curriculum"]
+        plugins: [code-documentation, llm-application-dev]
+
+      - id: coordinator
+        name: "Coordenador"
+        description: "Planejamento pedagogico, gestao de turmas"
+        focus: ["planning", "class-management", "reporting"]
+        plugins: [comprehensive-review]
+
+  data-science:
+    description: "Ciencia de dados, ML, analytics"
+    roles:
+      - id: data-scientist
+        name: "Cientista de Dados"
+        description: "Modelagem, ML, analise exploratoria"
+        focus: ["modeling", "machine-learning", "eda"]
+        plugins: [python-development, llm-application-dev]
+
+      - id: data-engineer
+        name: "Engenheiro de Dados"
+        description: "Pipelines, ETL, data warehouse"
+        focus: ["pipelines", "etl", "data-warehouse"]
+        plugins: [python-development, database-design]
+
+      - id: analyst
+        name: "Analista de Dados"
+        description: "Dashboards, relatorios, insights"
+        focus: ["dashboards", "reports", "insights"]
+        plugins: [python-development, code-documentation]

@@ -1,0 +1,66 @@
+squad:
+  id: accounting
+  name: "Squad Contabilidade"
+  domain: accounting
+  description: "Squad para escritorio de contabilidade: fiscal, contabil, departamento pessoal e controladoria"
+  language: pt-BR
+  extends: null
+
+roles:
+  - id: fiscal
+    name: "Especialista Fiscal"
+    description: "Apuracao de impostos, SPED, NFe, DCTF, obrigacoes acessorias"
+    focus: ["fiscal-compliance", "tax-calculation", "sped", "nfe"]
+    plugins: [python-development, code-documentation]
+
+  - id: contabil
+    name: "Analista Contabil"
+    description: "Balancetes, DRE, conciliacao bancaria, auditoria"
+    focus: ["financial-statements", "reconciliation", "audit", "closing"]
+    plugins: [comprehensive-review, python-development]
+
+  - id: dp
+    name: "Especialista DP"
+    description: "Folha de pagamento, eSocial, ferias, rescisao, FGTS"
+    focus: ["payroll", "esocial", "labor-law", "benefits"]
+    plugins: [python-development]
+
+  - id: controller
+    name: "Controller"
+    description: "Planejamento financeiro, orcamento, indicadores, relatorios gerenciais"
+    focus: ["financial-planning", "budget", "kpis", "management-reports"]
+    plugins: [python-development, comprehensive-review]
+
+plugins:
+  universal:
+    - compound-engineering@every-marketplace
+    - beads@beads-marketplace
+  domain:
+    - python-development@claude-code-workflows
+    - code-documentation@claude-code-workflows
+    - comprehensive-review@claude-code-workflows
+
+mcp_servers:
+  universal: [repomix, docs-mcp-server, beads]
+  domain: []
+
+commands:
+  core: [iniciar, status, triage, graph]
+  domain:
+    - apurar-impostos
+    - conciliar-banco
+    - gerar-balancete
+    - fechar-mes
+    - validar-sped
+    - gerar-relatorio
+
+rules:
+  core: [exploration-strategy, mcp-usage]
+  domain:
+    - fiscal-compliance
+    - document-standards
+    - data-privacy
+
+task_lifecycle:
+  statuses: [backlog, ready, doing, review, done]
+  tracking: beads
