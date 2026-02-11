@@ -1,6 +1,6 @@
 # Agent Instructions
 
-This project uses **bd** (beads) for issue tracking. Run `bd onboard` to get started.
+This project uses **bd** (beads) for issue tracking and **Claude Code** with 29 plugins for AI-assisted development. Run `bd onboard` to get started.
 
 ## Quick Reference
 
@@ -10,7 +10,67 @@ bd show <id>          # View issue details
 bd update <id> --status in_progress  # Claim work
 bd close <id>         # Complete work
 bd sync               # Sync with git
+bd stats              # View statistics
 ```
+
+## Available Tools
+
+### Issue Tracking
+- **bd** (beads CLI) - Git-backed issue tracker
+- **bv** (`bv --robot-*` flags) - AI-friendly triage, graph analysis, stats
+- **beads MCP** - Programmatic access via Claude Code
+
+### MCP Servers
+- **repomix** - Codebase exploration (pack, grep, search)
+- **docs-mcp-server** - Documentation indexer with semantic search (port 6280)
+- **beads** - Issue tracking via MCP
+
+### Plugins (29 enabled)
+Organized by category: backend, frontend, testing, security, database, DevOps, review, documentation, UI/UX. See `.claude/settings.json` for full list.
+
+## Project Commands
+
+### Development workflow
+| Command | What it does |
+|---------|-------------|
+| `/project:iniciar BEAD_ID` | Fetch task, create branch, mark in_progress |
+| `/project:enviar` | Push + create PR + label in-review |
+| `/project:corrigir` | Read PR feedback and apply fixes |
+| `/project:testar` | Run lint + tests + build |
+| `/project:status` | Unified dashboard (beads + git + PR) |
+| `/project:triage` | Smart recommendations via dependency graph |
+| `/project:graph` | Visualize dependency graph |
+
+### Squad creation
+| Command | What it does |
+|---------|-------------|
+| `/squad:create "Name"` | 6-step wizard to create AI agent squad |
+| `/squad:list` | List available templates and generated squads |
+| `/squad:generate manifest.yaml` | Generate squad from manifest |
+
+## Workflow Pattern
+
+1. **Start**: Run `bd ready` to find actionable work
+2. **Claim**: Use `bd update <id> --status=in_progress` or `/project:iniciar <id>`
+3. **Work**: Implement the task (guided navigation available)
+4. **Test**: Run `/project:testar`
+5. **Complete**: Use `bd close <id>` and `/project:enviar`
+6. **Sync**: Always run `bd sync` at session end
+
+## Git Rules
+
+- **Never** commit directly to `main` or `develop`
+- **Always** use feature branches: `feature/TASKID-description`
+- **Always** include `#TASKID` in commit messages
+- **Format**: Conventional Commits (`feat:`, `fix:`, `chore:`, etc.)
+- **PRs**: Target `develop`, never `main` directly
+
+## Key Concepts
+
+- **Dependencies**: Issues can block other issues. `bd ready` shows only unblocked work.
+- **Priority**: P0=critical, P1=high, P2=medium, P3=low, P4=backlog (use numbers, not words)
+- **Types**: task, bug, feature, epic, question, docs
+- **Blocking**: `bd dep add <issue> <depends-on>` to add dependencies
 
 ## Landing the Plane (Session Completion)
 
@@ -38,48 +98,7 @@ bd sync               # Sync with git
 - NEVER say "ready to push when you are" - YOU must push
 - If push fails, resolve and retry until it succeeds
 
-
-<!-- bv-agent-instructions-v1 -->
-
----
-
-## Beads Workflow Integration
-
-This project uses [beads_viewer](https://github.com/Dicklesworthstone/beads_viewer) for issue tracking. Issues are stored in `.beads/` and tracked in git.
-
-### Essential Commands
-
-```bash
-# View issues (launches TUI - avoid in automated sessions)
-bv
-
-# CLI commands for agents (use these instead)
-bd ready              # Show issues ready to work (no blockers)
-bd list --status=open # All open issues
-bd show <id>          # Full issue details with dependencies
-bd create --title="..." --type=task --priority=2
-bd update <id> --status=in_progress
-bd close <id> --reason="Completed"
-bd close <id1> <id2>  # Close multiple issues at once
-bd sync               # Commit and push changes
-```
-
-### Workflow Pattern
-
-1. **Start**: Run `bd ready` to find actionable work
-2. **Claim**: Use `bd update <id> --status=in_progress`
-3. **Work**: Implement the task
-4. **Complete**: Use `bd close <id>`
-5. **Sync**: Always run `bd sync` at session end
-
-### Key Concepts
-
-- **Dependencies**: Issues can block other issues. `bd ready` shows only unblocked work.
-- **Priority**: P0=critical, P1=high, P2=medium, P3=low, P4=backlog (use numbers, not words)
-- **Types**: task, bug, feature, epic, question, docs
-- **Blocking**: `bd dep add <issue> <depends-on>` to add dependencies
-
-### Session Protocol
+## Session Protocol
 
 **Before ending any session, run this checklist:**
 
@@ -92,12 +111,15 @@ bd sync                 # Commit any new beads changes
 git push                # Push to remote
 ```
 
-### Best Practices
+## Best Practices
 
 - Check `bd ready` at session start to find available work
-- Update status as you work (in_progress → closed)
+- Update status as you work (in_progress -> closed)
 - Create new issues with `bd create` when you discover tasks
 - Use descriptive titles and set appropriate priority/type
 - Always `bd sync` before ending session
+- Use `bv --robot-triage` for AI-friendly task recommendations
+- Use `bv --robot-graph` for dependency analysis
 
+<!-- bv-agent-instructions-v1 -->
 <!-- end-bv-agent-instructions -->

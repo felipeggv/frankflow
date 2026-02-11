@@ -1,16 +1,25 @@
-## ClickUp Task
-https://app.clickup.com/t/
+## Summary
+<!-- Brief description of what this PR does -->
 
-## O que foi feito
+## Changes
+<!-- List key changes -->
 -
 -
 
-## Como testar
-1.
-2.
+## Task Reference
+<!-- Link to beads issue and/or ClickUp task -->
+- Bead: #TASKID
+- ClickUp: https://app.clickup.com/t/
+
+## Testing
+<!-- How was this tested? -->
+- [ ] Unit tests added/updated
+- [ ] Integration tests passing
+- [ ] Manual testing performed
 
 ## Checklist
-- [ ] CI passando
-- [ ] Testado localmente
-- [ ] ClickUp task atualizada
-- [ ] Criterios de aceite cumpridos
+- [ ] CI passing
+- [ ] Tested locally
+- [ ] Beads issue updated
+- [ ] Acceptance criteria met
+- [ ] No breaking changes (or documented)

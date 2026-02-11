@@ -1,26 +1,26 @@
-# 🚀 Início Rápido - Frankflow AI Squad
+# Inicio Rapido - Frankflow AI Squad
 
-**Manual de campo rápido** para começar a trabalhar com Claude Code + Frankflow.
+**Manual de campo rapido** para comecar a trabalhar com Claude Code + Frankflow.
 
 ---
 
-## 📍 Primeira Vez Aqui?
+## Primeira Vez Aqui?
 
 ### Passo 1: Abra o terminal e diga...
 
 ```
-Olá! Estou começando no projeto. Me mostre o status atual.
+Ola! Estou comecando no projeto. Me mostre o status atual.
 ```
 
 Claude vai automaticamente:
-- ✅ Ler o contexto do projeto (CLAUDE.md)
-- ✅ Verificar beads issues
-- ✅ Mostrar dashboard com próximos passos
-- ✅ Oferecer menu de opções
+- Ler o contexto do projeto (CLAUDE.md)
+- Verificar beads issues
+- Mostrar dashboard com proximos passos
+- Oferecer menu de opcoes
 
 ---
 
-## 🎯 Comandos Essenciais (Copy-Paste)
+## Comandos Essenciais (Copy-Paste)
 
 ### Ver o que fazer
 
@@ -28,18 +28,19 @@ Claude vai automaticamente:
 /project:status          # Dashboard completo do projeto
 bd ready                 # Tasks prontas para trabalhar
 bd list                  # Todas as issues
+bd stats                 # Estatisticas
 ```
 
-### Começar uma task
+### Comecar uma task
 
 ```bash
 /project:iniciar TASK_ID      # Ex: /project:iniciar todolist-abc123
 ```
 
 Claude vai:
-1. Criar branch automaticamente
+1. Criar branch automaticamente (`feature/TASKID-descricao`)
 2. Marcar task como "in progress"
-3. **Mostrar menu guiado** com opções de desenvolvimento
+3. **Mostrar menu guiado** com opcoes de desenvolvimento
 
 ### Durante o desenvolvimento
 
@@ -52,119 +53,134 @@ Claude vai:
 
 ```bash
 /project:enviar         # Cria PR automaticamente
+/project:corrigir       # Se tiver feedback de review
 ```
 
 ---
 
-## 🧭 Sistema de Navegação Guiada
+## Sistema de Navegacao Guiada
 
-**IMPORTANTE**: Claude vai SEMPRE mostrar menus com opções em cada etapa!
+**IMPORTANTE**: Claude vai SEMPRE mostrar menus com opcoes em cada etapa!
 
 Exemplo:
 ```
-╭─────────────────────────────────────────────╮
-│ 📋 Próximos Passos                          │
-╰─────────────────────────────────────────────╯
++---------------------------------------------+
+| Proximos Passos                              |
++---------------------------------------------+
 
-┌─────────────────────────────────────────────┐
-│ 1️⃣  RÁPIDO: Implementação Direta            │
-│    ⏱️  ~8-10 min                             │
-│    💬 Diga: "implementa direto"             │
-└─────────────────────────────────────────────┘
++---------------------------------------------+
+| 1. RAPIDO: Implementacao Direta              |
+|    ~8-10 min                                 |
+|    Diga: "implementa direto"                 |
++---------------------------------------------+
 
-┌─────────────────────────────────────────────┐
-│ 2️⃣  GUIADO: Workflow Completo (⭐ Recomendo)│
-│    ⏱️  ~12-15 min                            │
-│    💬 Diga: "workflow guiado"               │
-└─────────────────────────────────────────────┘
++---------------------------------------------+
+| 2. GUIADO: Workflow Completo (Recomendado)   |
+|    ~12-15 min                                |
+|    Diga: "workflow guiado"                   |
++---------------------------------------------+
 
-💬 Responda: 1, 2 ou descreva o que quer
++---------------------------------------------+
+| 3. MANUAL: Voce comanda                      |
+|    Voce escolhe cada skill                   |
++---------------------------------------------+
+
+Responda: 1, 2 ou descreva o que quer
 ```
 
-**Você NÃO precisa saber todos os comandos!**
+**Voce NAO precisa saber todos os comandos!**
 Claude vai sugerir o que fazer em cada momento.
 
 ---
 
-## 📚 Workflows Disponíveis
+## 3 Niveis de Automacao
 
-Você tem acesso a agentes especializados:
+| Nivel | Como funciona | Quando usar |
+|-------|--------------|-------------|
+| **Piloto Automatico** | Claude decide e executa tudo | Tasks simples e bem definidas |
+| **Guiado** (padrao) | Menu contextual em cada etapa | Maioria das situacoes |
+| **Manual** | Voce chama cada skill | Quando quer controle total |
+
+---
+
+## Workflows Disponiveis
+
+Voce tem acesso a agentes especializados:
 
 | Quando usar | Comando/Frase |
 |-------------|---------------|
 | **Planejar feature** | "me ajuda a planejar isso" |
-| **Implementar rápido** | "implementa direto" |
-| **Com qualidade máxima** | "workflow completo" ou "workflow guiado" |
-| **Review de código** | Claude chama automaticamente após implementar |
+| **Implementar rapido** | "implementa direto" |
+| **Com qualidade maxima** | "workflow completo" ou "workflow guiado" |
+| **Review de codigo** | Claude chama automaticamente apos implementar |
 | **Criar testes** | "cria testes para isso" |
 | **Debug de erro** | "me ajuda a debugar" |
 
 ---
 
-## 🎓 Exemplos Práticos
+## Exemplos Praticos
 
-### Exemplo 1: Começar nova feature
+### Exemplo 1: Comecar nova feature
 
 ```
-Você: /project:status
-Claude: [mostra dashboard + tasks disponíveis]
+Voce: /project:status
+Claude: [mostra dashboard + tasks disponiveis]
 
-Você: /project:iniciar todolist-abc123
+Voce: /project:iniciar todolist-abc123
 Claude: [cria branch + mostra menu guiado]
 
-Você: workflow guiado
-Claude: [executa brainstorm→plan→work→review]
+Voce: workflow guiado
+Claude: [executa brainstorm -> plan -> work -> review]
 
-Você: /project:enviar
+Voce: /project:enviar
 Claude: [cria PR]
 ```
 
 ### Exemplo 2: Corrigir bug
 
 ```
-Você: Tem um bug no arquivo X, linha Y
-Claude: [analisa + mostra menu com opções]
+Voce: Tem um bug no arquivo X, linha Y
+Claude: [analisa + mostra menu com opcoes]
 
-Você: me ajuda a debugar
+Voce: me ajuda a debugar
 Claude: [usa debugging-toolkit + sugere fix]
 
-Você: implementa o fix
+Voce: implementa o fix
 Claude: [implementa + auto-review]
 
-Você: /project:enviar
+Voce: /project:enviar
 Claude: [cria PR]
 ```
 
-### Exemplo 3: Entender código existente
+### Exemplo 3: Criar um squad para novo dominio
 
 ```
-Você: Explica como funciona o módulo de autenticação
-Claude: [usa Repomix para mapear + explica]
+Voce: /squad:create "Meu Squad"
+Claude: [wizard de 6 passos: discovery -> roles -> workflows -> tools -> compose -> output]
 
-Você: Quero adicionar OAuth
-Claude: [mostra menu: planejar vs implementar direto]
-
-Você: vamos planejar primeiro
-Claude: [workflow de brainstorm + planning]
+Voce: /squad:list
+Claude: [lista templates e squads gerados]
 ```
 
 ---
 
-## 🆘 Precisa de Ajuda?
+## Precisa de Ajuda?
 
 ### Durante conversa
 ```
-"não entendi, explica melhor"
-"quais são minhas opções?"
+"nao entendi, explica melhor"
+"quais sao minhas opcoes?"
 "me mostra o menu de novo"
 ```
 
-### Documentação
+### Documentacao
+- **README.md** - Visao geral do projeto
 - **CLAUDE.md** - Regras e comandos completos
-- **.claude/rules/** - Regras específicas (git, PR, commit)
-- **.claude/commands/** - Definições dos comandos /project:*
+- **.claude/rules/** - Regras especificas (git, PR, commit)
+- **.claude/commands/** - Definicoes dos comandos /project:* e /squad:*
+- **docs/guides/** - Guias de squads, templates e ferramentas
 
-### Comandos úteis
+### Comandos uteis
 ```bash
 /help                   # Ajuda do Claude Code
 bd --help               # Ajuda do beads
@@ -172,80 +188,81 @@ bd --help               # Ajuda do beads
 
 ---
 
-## 💡 Dicas Pro
-
-1. **Deixe Claude guiar**: Ele vai mostrar opções em cada etapa
-2. **Use linguagem natural**: "implementa isso", "me ajuda com aquilo"
-3. **Confie nos menus**: Sempre têm as opções mais relevantes
-4. **Pergunte quando tiver dúvida**: Claude explica
-5. **Workflow guiado na primeira vez**: Estabelece padrões do projeto
-
----
-
-## ⚡ Atalhos Rápidos
+## Atalhos Rapidos
 
 | O que fazer | Como fazer |
 |-------------|------------|
 | **Criar projeto novo** | `/project:greenfield` |
 | **Organizar projeto existente** | `/project:brownfield` |
-| **Ver dependências** | `/project:graph` |
+| **Ver dependencias** | `/project:graph` |
 | **Priorizar tasks** | `/project:triage` |
 | **Dashboard completo** | `/project:status` |
-| **Começar task** | `/project:iniciar TASK_ID` |
+| **Comecar task** | `/project:iniciar TASK_ID` |
 | **Criar PR** | `/project:enviar` |
+| **Criar squad IA** | `/squad:create "Nome"` |
+| **Listar squads** | `/squad:list` |
 
 ---
 
-## 🎯 Resumo: Seu Primeiro Comando
+## Seu Primeiro Comando
 
 **Cole isso no chat:**
 
 ```
-Olá! Quero começar a trabalhar no projeto.
+Ola! Quero comecar a trabalhar no projeto.
 Me mostra o status atual e o que posso fazer.
 ```
 
 Claude vai:
 1. Ler todo o contexto
-2. Verificar tasks disponíveis
+2. Verificar tasks disponiveis
 3. Mostrar dashboard
-4. Oferecer próximos passos com menu guiado
+4. Oferecer proximos passos com menu guiado
 
-**É só começar a conversar naturalmente!** 💬
+**E so comecar a conversar naturalmente!**
 
 ---
 
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Erro: "no beads database found" ao commitar
 
 **Sintoma**: Git commit falha pedindo beads database.
 
-**Causa**: Git hooks do beads tentam rodar, mas projeto não tem `.beads/` inicializado.
+**Causa**: Git hooks do beads tentam rodar, mas projeto nao tem `.beads/` inicializado.
 
-**Solução**: Os hooks foram atualizados para pular automaticamente se `.beads/` não existir. Se ainda ocorrer:
+**Solucao**: Os hooks foram atualizados para pular automaticamente se `.beads/` nao existir. Se ainda ocorrer:
 
 ```bash
-# Opção 1: Commit sem hooks (temporário)
+# Opcao 1: Commit sem hooks (temporario)
 git commit --no-verify -m "mensagem"
 
-# Opção 2: Verificar se hooks estão atualizados
+# Opcao 2: Verificar se hooks estao atualizados
 cat .git/hooks/pre-commit | grep "Check if beads is initialized"
-# Se não aparecer a verificação, os hooks precisam ser atualizados
+# Se nao aparecer a verificacao, os hooks precisam ser atualizados
 ```
 
-**Nota**: No **frankflow-ai-squad** (template), beads não é necessário. Projetos criados com `/project:greenfield` já terão beads inicializado automaticamente.
+**Nota**: No **frankflow-ai-squad** (template), beads nao e necessario. Projetos criados com `/project:greenfield` ja terao beads inicializado automaticamente.
+
+### docs-mcp-server nao esta rodando
+
+```bash
+# Verificar status
+curl -s http://localhost:6280 | head
+
+# Iniciar manualmente
+nohup npx -y @arabold/docs-mcp-server@latest --protocol http --host 127.0.0.1 --port 6280 > /tmp/docs-mcp-server.log 2>&1 &
+```
 
 ---
 
-## 📖 Mais Recursos
+## Mais Recursos
 
-- **CLAUDE.md** - Documentação completa do framework
-- **.claude/rules/** - Regras de desenvolvimento
+- **README.md** - Documentacao completa do framework
+- **docs/guides/tools-reference.md** - Referencia de todas as ferramentas
+- **docs/guides/squad-creation.md** - Como criar squads para qualquer dominio
 - **GitHub Issues** - https://github.com/moiraphill/frankflow-ai-squad/issues
 
 ---
 
-**Última atualização**: 2026-02-10
-**Versão do Frankflow**: 4.0
-**Claude Model**: Sonnet 4.5
+*Ultima atualizacao: 2026-02-11 | Versao: 4.1 | Claude Model: Opus 4.6*
