@@ -48,3 +48,6 @@ bv-pages/
 
 # Squad generator output (generated, not committed)
 squads/output/
+
+# Imported squad sources (reference only, not versioned)
+_imports/
